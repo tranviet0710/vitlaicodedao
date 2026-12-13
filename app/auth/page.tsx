@@ -9,7 +9,7 @@ import { Card } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useToast } from '@/hooks/use-toast'
 import { useAuth } from '@/hooks/useAuth'
-import { LogIn, UserPlus, ArrowLeft } from 'lucide-react'
+import { SignIn, UserPlus, ArrowLeft } from '@phosphor-icons/react'
 
 // Disable static generation for auth page
 export const dynamic = 'force-dynamic'
@@ -96,29 +96,30 @@ export default function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-primary/5 p-4">
-      <div className="w-full max-w-md">
+    <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background p-4">
+      <div aria-hidden className="pointer-events-none absolute inset-0 ambient-spot" />
+      <div className="relative w-full max-w-md">
         <Link href="/">
-          <Button variant="ghost" className="mb-4">
-            <ArrowLeft className="mr-2 h-4 w-4" />
+          <Button variant="ghost" className="mb-4 text-muted-foreground">
+            <ArrowLeft weight="bold" />
             Back to Home
           </Button>
         </Link>
 
         <Card className="p-8">
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold mb-2">Welcome</h1>
-            <p className="text-muted-foreground">Sign in to access admin panel</p>
+            <h1 className="text-4xl mb-2">Welcome</h1>
+            <p className="text-sm text-muted-foreground">Sign in to access admin panel</p>
           </div>
 
           <Tabs defaultValue="login" className="w-full">
             <TabsList className="grid w-full grid-cols-2 mb-8">
               <TabsTrigger value="login">
-                <LogIn className="mr-2 h-4 w-4" />
+                <SignIn weight="bold" className="mr-2 h-4 w-4" />
                 Login
               </TabsTrigger>
               <TabsTrigger value="signup">
-                <UserPlus className="mr-2 h-4 w-4" />
+                <UserPlus weight="bold" className="mr-2 h-4 w-4" />
                 Sign Up
               </TabsTrigger>
             </TabsList>

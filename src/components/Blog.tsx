@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
+
+import SectionHeader from "@/components/SectionHeader";
 import { Button } from "@/components/ui/button";
-import { Calendar, Clock, ArrowRight } from "lucide-react";
+import { fadeUp, revealOnScroll, stagger } from "@/lib/motion";
 import { supabase } from "@/integrations/supabase/client";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { motion } from "framer-motion";
 
 interface Blog {
   id: string;
@@ -17,73 +20,44 @@ interface Blog {
   created_at: string;
 }
 
-const BlogCard = ({ post, index }: { post: Blog; index: number }) => {
-  const { t } = useLanguage();
-  const cardVariants = {
-    hidden: { y: 50, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        delay: index * 0.15,
-        type: "spring" as const,
-        stiffness: 100,
-      },
-    },
-  };
+const getReadTime = (excerpt: string) =>
+  Math.max(1, Math.ceil(excerpt.split(" ").length / 200));
 
-  const getReadTime = (excerpt: string) => {
-    return Math.ceil(excerpt.split(" ").length / 200);
-  };
+const BlogRow = ({ post }: { post: Blog }) => {
+  const { t, language } = useLanguage();
+  const date = new Date(post.created_at).toLocaleDateString(
+    language === "vi" ? "vi-VN" : "en-US",
+    { year: "numeric", month: "short", day: "numeric" },
+  );
 
   return (
-    <motion.div
-      variants={cardVariants}
-      className="relative bg-background border-2 border-border neo-shadow group"
-    >
-      
-      <div className="relative">
-        <Link href={`/blog/${post.slug}`} className="block border-b-2 border-border overflow-hidden">
-          <img
-            src={
-              post.cover_image ||
-              "https://placehold.co/800x600/0D0D0D/00BFFF?text=Blog+Post"
-            }
-            alt={post.title}
-            className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
-          />
-        </Link>
-        <div className="p-6">
-          <div
-            className="flex items-center gap-4 text-sm font-medium text-muted-foreground mb-3"
-          >
-            <div className="flex items-center gap-1">
-              <Calendar size={16} className="stroke-primary" />
-              {new Date(post.created_at).toLocaleDateString()}
-            </div>
-            <div className="flex items-center gap-1">
-              <Clock size={16} className="stroke-primary" />
-              {getReadTime(post.excerpt)} {t("blog.readTime")}
-            </div>
-          </div>
-          <h3 className="text-xl font-bold mb-3 font-heading group-hover:text-primary transition-colors">
-            <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+    <motion.li variants={fadeUp} className="border-b border-border">
+      <Link
+        href={`/blog/${post.slug}`}
+        className="group grid grid-cols-1 gap-3 py-8 md:grid-cols-[10rem_1fr_auto] md:gap-8"
+      >
+        <div className="font-mono text-xs text-muted-foreground md:pt-2">
+          <time dateTime={post.created_at}>{date}</time>
+          <span className="mx-2 md:hidden">·</span>
+          <span className="md:mt-1 md:block">
+            {getReadTime(post.excerpt)} {t("blog.readTime")}
+          </span>
+        </div>
+        <div>
+          <h3 className="text-2xl text-foreground transition-colors md:text-3xl">
+            {post.title}
           </h3>
-          <p className="text-foreground/80 mb-4 line-clamp-3 h-20 font-medium">
+          <p className="mt-3 line-clamp-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             {post.excerpt}
           </p>
-          <Link href={`/blog/${post.slug}`}>
-            <Button
-              variant="link"
-              className="p-0 h-auto text-primary font-bold text-base group-hover:text-primary/80 uppercase tracking-tight"
-            >
-              {t("blog.readMore")}
-              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1 stroke-[3px]" />
-            </Button>
-          </Link>
         </div>
-      </div>
-    </motion.div>
+        <ArrowUpRight
+          size={20}
+          weight="bold"
+          className="hidden text-muted-foreground transition-[transform,color] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground md:block md:mt-2"
+        />
+      </Link>
+    </motion.li>
   );
 };
 
@@ -116,76 +90,54 @@ const Blog = ({ initialBlogs = [] }: { initialBlogs?: Blog[] }) => {
     fetchBlogs();
   }, [initialBlogs.length]);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 },
-    },
-  };
-
   return (
-    <section id="blog" className="py-20 md:py-32 bg-background border-t-2 border-border">
-      <div className="container mx-auto px-4">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ y: 20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="mb-4 font-heading text-4xl md:text-5xl font-black uppercase tracking-tight">
-            {t("blog.title")}{" "}
-            <span className="text-primary">{t("blog.titleHighlight")}</span>
-          </h2>
-          <p className="text-xl text-foreground font-medium max-w-2xl mx-auto">
-            {t("blog.description")}
-          </p>
-        </motion.div>
+    <section id="blog" className="border-t border-border py-24 md:py-32">
+      <div className="container mx-auto max-w-5xl px-4">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <SectionHeader
+            eyebrow={t("nav.blog")}
+            title={
+              <>
+                {t("blog.title")}{" "}
+                <span className="italic">{t("blog.titleHighlight")}</span>
+              </>
+            }
+            description={t("blog.description")}
+          />
+          <Link href="/blogs" className="mb-12 hidden md:mb-16 md:block">
+            <Button variant="outline">
+              {t("blog.viewAll")}
+              <ArrowRight weight="bold" />
+            </Button>
+          </Link>
+        </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="border-t border-border">
             {[...Array(3)].map((_, i) => (
-              <div
-                key={i}
-                className="bg-background border-2 border-border p-6 h-[450px] neo-shadow animate-pulse"
-              />
+              <div key={i} className="border-b border-border py-8">
+                <div className="h-16 animate-pulse rounded-md bg-muted" />
+              </div>
             ))}
           </div>
         ) : (
-          <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
+          <motion.ul
+            {...revealOnScroll}
+            variants={stagger}
+            className="border-t border-border"
           >
-            {blogs.map((post, index) => (
-              <BlogCard key={post.id} post={post} index={index} />
+            {blogs.map((post) => (
+              <BlogRow key={post.id} post={post} />
             ))}
-          </motion.div>
+          </motion.ul>
         )}
 
-        <motion.div
-          className="text-center"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-        >
-          <Link href="/blogs">
-            <Button
-              size="lg"
-              variant="outline"
-              className="text-xl font-black px-10 py-8 border-2 border-border bg-background text-foreground neo-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all uppercase tracking-wide"
-            >
-              <span className="relative z-10 flex items-center gap-2">
-                {t("blog.viewAll")}
-                <ArrowRight className="w-6 h-6 stroke-[3px] transition-transform group-hover:translate-x-1" />
-              </span>
-            </Button>
-          </Link>
-        </motion.div>
+        <Link href="/blogs" className="mt-8 block md:hidden">
+          <Button variant="outline" className="w-full">
+            {t("blog.viewAll")}
+            <ArrowRight weight="bold" />
+          </Button>
+        </Link>
       </div>
     </section>
   );

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { supabase, SUPABASE_PUBLISHABLE_KEY } from "@/integrations/supabase/client";
-import { MessageCircle, Send, X } from "lucide-react";
+import { ChatCircle, PaperPlaneRight, X } from "@phosphor-icons/react";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
 
 interface Message {
@@ -66,19 +66,23 @@ const Chatbot = () => {
     <div>
       {/* Chat Bubble */}
       <div className="fixed bottom-4 right-4 z-50">
-        <Button onClick={() => setIsOpen(!isOpen)} className="rounded-full w-16 h-16">
-          {isOpen ? <X className="w-8 h-8" /> : <MessageCircle className="w-8 h-8" />}
+        <Button
+          onClick={() => setIsOpen(!isOpen)}
+          className="h-12 w-12 rounded-xl p-0 shadow-soft [&_svg]:size-5"
+          aria-label={isOpen ? "Close chat" : "Open chat"}
+        >
+          {isOpen ? <X weight="bold" /> : <ChatCircle weight="bold" />}
         </Button>
       </div>
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-24 right-4 z-50">
-          <Card className="w-80 h-[28rem] flex flex-col">
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle>Chat with Viet Dev</CardTitle>
+        <div className="fixed bottom-20 right-4 z-50">
+          <Card className="flex h-[28rem] w-80 flex-col shadow-soft">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 border-b border-border p-4">
+              <CardTitle className="text-lg">Chat with Viet Dev</CardTitle>
               <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)}>
-                <X className="w-4 h-4" />
+                <X weight="bold" />
               </Button>
             </CardHeader>
             <CardContent className="flex-grow overflow-y-auto p-4">
@@ -89,7 +93,7 @@ const Chatbot = () => {
                     className={`flex items-start gap-2 ${msg.role === "user" ? "justify-end" : ""}`}
                   >
                     <div
-                      className={`rounded-lg p-3 ${
+                      className={`max-w-[85%] rounded-lg px-3 py-2 ${
                         msg.role === "user"
                           ? "bg-primary text-primary-foreground"
                           : "bg-muted"
@@ -101,14 +105,14 @@ const Chatbot = () => {
                 ))}
                 {isLoading && (
                   <div className="flex items-start gap-2">
-                    <div className="bg-muted rounded-lg p-3">
+                    <div className="bg-muted rounded-lg px-3 py-2">
                       <p className="text-sm">...</p>
                     </div>
                   </div>
                 )}
               </div>
             </CardContent>
-            <CardFooter>
+            <CardFooter className="border-t border-border p-3">
               <form onSubmit={handleSubmit} className="flex w-full items-center space-x-2">
                 <Input
                   type="text"
@@ -118,7 +122,7 @@ const Chatbot = () => {
                   disabled={isLoading}
                 />
                 <Button type="submit" size="icon" disabled={isLoading}>
-                  <Send className="h-4 w-4" />
+                  <PaperPlaneRight weight="bold" />
                 </Button>
               </form>
             </CardFooter>

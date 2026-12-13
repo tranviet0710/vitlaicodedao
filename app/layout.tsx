@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import {
-  Space_Grotesk,
+  Be_Vietnam_Pro,
   JetBrains_Mono,
   Playfair_Display,
 } from "next/font/google";
@@ -9,23 +9,26 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/site";
 
-// Modern sans-serif for body text
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
+// Clean neo-grotesk sans for body text and UI. Geist was the first pick but
+// ships no Vietnamese subset, which would mix fallback glyphs into every
+// accented word on a Vietnamese-language site.
+const sans = Be_Vietnam_Pro({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600"],
+  variable: "--font-sans",
   display: "swap",
 });
 
 // Monospace for code and technical elements
 const jetBrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+  subsets: ["latin", "vietnamese"],
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
-// Elegant serif for headings
+// Editorial serif for headings
 const playfair = Playfair_Display({
-  subsets: ["latin"],
+  subsets: ["latin", "vietnamese"],
   variable: "--font-playfair",
   display: "swap",
 });
@@ -160,7 +163,7 @@ export default function RootLayout({
         </Script>
       </head>
       <body
-        className={`${spaceGrotesk.variable} ${jetBrainsMono.variable} ${playfair.variable} font-sans antialiased`}
+        className={`${sans.variable} ${jetBrainsMono.variable} ${playfair.variable} font-sans antialiased`}
       >
         <Providers>{children}</Providers>
       </body>

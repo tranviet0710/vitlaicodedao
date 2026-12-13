@@ -1,17 +1,30 @@
 'use client'
 
 import { useState } from "react";
+import { motion } from "framer-motion";
+import { z } from "zod";
+import {
+  ArrowUpRight,
+  CheckCircle,
+  EnvelopeSimple,
+  GithubLogo,
+  MapPin,
+  MessengerLogo,
+  PaperPlaneRight,
+  Phone,
+  TelegramLogo,
+} from "@phosphor-icons/react";
+
+import SectionHeader from "@/components/SectionHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, MapPin, Phone, Send, CheckCircle2 } from "lucide-react";
-import { FaTelegram, FaFacebookMessenger, FaGithub } from "react-icons/fa";
+import { cn } from "@/lib/utils";
+import { fadeUp, revealOnScroll, stagger } from "@/lib/motion";
+import { contactSchema } from "@/lib/validations";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { contactSchema } from "@/lib/validations";
-import { z } from "zod";
-import { motion } from "framer-motion";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -28,7 +41,7 @@ const Contact = () => {
 
   const contactMethods = [
     {
-      icon: Mail,
+      icon: EnvelopeSimple,
       title: "Email",
       value: "vitlaicodedao@gmail.com",
       link: "mailto:vitlaicodedao@gmail.com",
@@ -49,17 +62,17 @@ const Contact = () => {
 
   const socialLinks = [
     {
-      icon: FaTelegram,
+      icon: TelegramLogo,
       name: "Telegram",
       link: "https://t.me/vietdev0710",
     },
     {
-      icon: FaFacebookMessenger,
+      icon: MessengerLogo,
       name: "Facebook",
       link: "https://facebook.com/programDever",
     },
     {
-      icon: FaGithub,
+      icon: GithubLogo,
       name: "GitHub",
       link: "https://github.com/tranviet0710",
     },
@@ -104,7 +117,6 @@ const Contact = () => {
       toast({
         title: t("contact.successTitle"),
         description: t("contact.successMessage"),
-        className: "bg-background border-primary",
       });
 
       setFormData({ name: "", email: "", phone: "", message: "" });
@@ -131,125 +143,89 @@ const Contact = () => {
     }
   };
 
+  const fieldClass = (field: string) =>
+    cn(errors[field] && "border-destructive focus-visible:border-destructive");
+
   return (
-    <section id="contact" className="py-20 md:py-32 relative overflow-hidden">
-      <div className="absolute inset-0 z-0 opacity-10">
-        <div
-          className="w-full h-full"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, hsl(var(--primary) / 0.3) 1px, transparent 1px)",
-            backgroundSize: "3rem 3rem",
-            animation: "zoom 30s infinite linear",
-          }}
+    <section id="contact" className="border-t border-border py-24 md:py-32">
+      <div className="container mx-auto max-w-5xl px-4">
+        <SectionHeader
+          eyebrow={t("nav.contact")}
+          title={
+            <>
+              {t("contact.title")}{" "}
+              <span className="italic">{t("contact.titleHighlight")}</span>
+            </>
+          }
+          description={t("contact.description")}
         />
-      </div>
 
-      <div className="container mx-auto px-4 relative z-10">
         <motion.div
-          className="text-center mb-16"
-          initial={{ y: 20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.5 }}
+          {...revealOnScroll}
+          variants={stagger}
+          className="grid grid-cols-1 gap-4 lg:grid-cols-5"
         >
-          <h2 className="mb-4 font-heading">
-            {t("contact.title")}{" "}
-            <span className="text-primary">{t("contact.titleHighlight")}</span>
-          </h2>
-          <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
-            {t("contact.description")}
-          </p>
-        </motion.div>
-
-
-        <div className="max-w-6xl mx-auto mb-16">
-          <div className="border-2 border-border bg-primary text-primary-foreground p-8 md:p-12 text-center neo-shadow relative overflow-hidden">
-             <div className="relative z-10">
-                 <h2 className="text-3xl font-black uppercase mb-4">
-                    {t("section.haveProject")} {t("section.haveProjectHighlight")}
-                 </h2>
-                 <p className="text-xl font-medium mb-8 max-w-2xl mx-auto opacity-90">
-                    {t("section.haveProjectDesc")}
-                 </p>
-                 <a href="https://cal.com/vietdev" target="_blank" rel="noopener noreferrer">
-                     <Button size="lg" className="bg-background text-foreground border-2 border-border neo-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all text-xl font-black uppercase px-8 py-6">
-                         {t("hero.contactMe")}
-                     </Button>
-                 </a>
-             </div>
-             
-             {/* Decorative background pattern */}
-             <div className="absolute inset-0 opacity-10 pointer-events-none" 
-                  style={{ backgroundImage: "radial-gradient(circle, hsl(var(--foreground)) 2px, transparent 2.5px)", backgroundSize: "20px 20px" }}>
-             </div>
-          </div>
-        </div>
-
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <motion.div
-            className="space-y-8"
-            initial={{ x: -50, opacity: 0 }}
-            whileInView={{ x: 0, opacity: 1 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div>
-              <h3 className="text-2xl font-bold mb-6 font-heading">
-                {t("contact.infoTitle")}
+          {/* Left column: booking CTA, direct channels */}
+          <motion.div variants={fadeUp} className="flex flex-col gap-4 lg:col-span-2">
+            <div className="card-minimal bg-muted p-6 md:p-8">
+              <h3 className="text-2xl text-foreground">
+                {t("section.haveProject")} {t("section.haveProjectHighlight")}
               </h3>
-              <div className="space-y-4">
-                {contactMethods.map((method, index) => {
-                  const Icon = method.icon;
-                  return (
-                    <a
-                      key={index}
-                      href={method.link}
-                      className="flex items-center gap-4 p-4 rounded-xl bg-background/50 border border-primary/20 hover:border-primary/50 transition-all duration-300 group"
-                      style={{ backdropFilter: "blur(10px)" }}
-                    >
-                      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center transition-colors group-hover:bg-primary/20">
-                        <Icon
-                          className="w-6 h-6 text-primary"
-                          style={{
-                            filter: `drop-shadow(0 0 5px hsl(var(--primary) / 0.7))`,
-                          }}
-                        />
-                      </div>
-                      <div>
-                        <p className="text-sm text-foreground/60">
-                          {method.title}
-                        </p>
-                        <p className="font-semibold">{method.value}</p>
-                      </div>
-                    </a>
-                  );
-                })}
-              </div>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                {t("section.haveProjectDesc")}
+              </p>
+              <a
+                href="https://cal.com/vietdev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-block"
+              >
+                <Button>
+                  {t("hero.contactMe")}
+                  <ArrowUpRight weight="bold" />
+                </Button>
+              </a>
             </div>
 
-            <div>
-              <h3 className="text-2xl font-bold mb-6 font-heading">
-                {t("contact.socialTitle")}
-              </h3>
-              <div className="flex gap-4">
-                {socialLinks.map((social, index) => {
+            <div className="card-minimal p-6 md:p-8">
+              <p className="eyebrow mb-4">{t("contact.infoTitle")}</p>
+              <ul className="divide-y divide-border">
+                {contactMethods.map((method) => {
+                  const Icon = method.icon;
+                  return (
+                    <li key={method.title}>
+                      <a
+                        href={method.link}
+                        className="group flex items-center gap-4 py-3 first:pt-0"
+                      >
+                        <Icon size={18} weight="bold" className="text-muted-foreground" />
+                        <div className="min-w-0">
+                          <p className="text-xs text-muted-foreground">{method.title}</p>
+                          <p className="truncate text-sm text-foreground group-hover:underline group-hover:underline-offset-4">
+                            {method.value}
+                          </p>
+                        </div>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <p className="eyebrow mb-3 mt-6">{t("contact.socialTitle")}</p>
+              <div className="flex gap-1">
+                {socialLinks.map((social) => {
                   const Icon = social.icon;
                   return (
                     <a
-                      key={index}
+                      key={social.name}
                       href={social.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="relative w-14 h-14 rounded-full bg-background/50 border-2 border-primary/20 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:border-primary group"
                       title={social.name}
+                      aria-label={social.name}
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                     >
-                      <Icon
-                        className="w-6 h-6 text-primary/80 group-hover:text-primary transition-colors"
-                        style={{
-                          filter: `drop-shadow(0 0 5px hsl(var(--primary) / 0.7))`,
-                        }}
-                      />
+                      <Icon size={18} weight="bold" />
                     </a>
                   );
                 })}
@@ -257,118 +233,73 @@ const Contact = () => {
             </div>
           </motion.div>
 
-          <motion.div
-            className="relative p-8 bg-background/50 border border-primary/20 rounded-xl"
-            style={{ backdropFilter: "blur(10px)" }}
-            initial={{ x: 50, opacity: 0 }}
-            whileInView={{ x: 0, opacity: 1 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="absolute -inset-px bg-gradient-to-br from-primary/20 to-accent/20 rounded-xl blur-md"></div>
-            <div className="relative">
-              <h3 className="text-2xl font-bold mb-6 font-heading">
-                {t("contact.formTitle")}
-              </h3>
+          {/* Right column: request form */}
+          <motion.div variants={fadeUp} className="card-minimal p-6 md:p-10 lg:col-span-3">
+            <h3 className="mb-6 text-2xl text-foreground">{t("contact.formTitle")}</h3>
 
-              {isSuccess && (
-                <div className="mb-6 p-4 bg-primary/10 border border-primary/20 rounded-lg flex items-center gap-3">
-                  <CheckCircle2 className="h-5 w-5 text-primary" />
-                  <p className="text-sm text-primary">
-                    {t("contact.successMessage")}
-                  </p>
-                </div>
-              )}
+            {isSuccess && (
+              <div className="mb-6 flex items-center gap-3 rounded-md bg-pastel-green p-4 text-pastel-green-foreground">
+                <CheckCircle size={18} weight="bold" />
+                <p className="text-sm">{t("contact.successMessage")}</p>
+              </div>
+            )}
 
-              <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <Input
                     id="name"
                     value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
-                    className={`bg-background/70 focus:bg-background transition-all ${
-                      errors.name
-                        ? "border-destructive"
-                        : "border-primary/30 focus:border-primary"
-                    }`}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className={fieldClass("name")}
                     placeholder={t("contact.name")}
+                    aria-label={t("contact.name")}
                   />
-                  {errors.name && (
-                    <p className="text-sm text-destructive mt-1">
-                      {errors.name}
-                    </p>
-                  )}
+                  {errors.name && <p className="mt-1.5 text-xs text-destructive">{errors.name}</p>}
                 </div>
                 <div>
                   <Input
                     id="email"
                     type="email"
                     value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
-                    className={`bg-background/70 focus:bg-background transition-all ${
-                      errors.email
-                        ? "border-destructive"
-                        : "border-primary/30 focus:border-primary"
-                    }`}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className={fieldClass("email")}
                     placeholder={t("contact.email")}
+                    aria-label={t("contact.email")}
                   />
-                  {errors.email && (
-                    <p className="text-sm text-destructive mt-1">
-                      {errors.email}
-                    </p>
-                  )}
+                  {errors.email && <p className="mt-1.5 text-xs text-destructive">{errors.email}</p>}
                 </div>
-                <div>
-                  <Input
-                    id="phone"
-                    type="tel"
-                    value={formData.phone}
-                    onChange={(e) =>
-                      setFormData({ ...formData, phone: e.target.value })
-                    }
-                    className="bg-background/70 focus:bg-background transition-all border-primary/30 focus:border-primary"
-                    placeholder={t("contact.phone")}
-                  />
-                </div>
-                <div>
-                  <Textarea
-                    id="message"
-                    rows={5}
-                    value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
-                    className={`bg-background/70 focus:bg-background resize-none transition-all ${
-                      errors.message
-                        ? "border-destructive"
-                        : "border-primary/30 focus:border-primary"
-                    }`}
-                    placeholder={t("contact.message")}
-                  />
-                  {errors.message && (
-                    <p className="text-sm text-destructive mt-1">
-                      {errors.message}
-                    </p>
-                  )}
-                </div>
+              </div>
+              <div>
+                <Input
+                  id="phone"
+                  type="tel"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  placeholder={t("contact.phone")}
+                  aria-label={t("contact.phone")}
+                />
+              </div>
+              <div>
+                <Textarea
+                  id="message"
+                  rows={6}
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  className={cn("resize-none", fieldClass("message"))}
+                  placeholder={t("contact.message")}
+                  aria-label={t("contact.message")}
+                />
+                {errors.message && <p className="mt-1.5 text-xs text-destructive">{errors.message}</p>}
+              </div>
 
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full bg-primary text-primary-foreground group shadow-neo hover:shadow-neo-lg"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? t("contact.sending") : t("contact.send")}
-                  <Send className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </form>
-            </div>
+              <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={isSubmitting}>
+                {isSubmitting ? t("contact.sending") : t("contact.send")}
+                <PaperPlaneRight weight="bold" />
+              </Button>
+            </form>
           </motion.div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

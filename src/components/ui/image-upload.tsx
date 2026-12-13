@@ -61,7 +61,7 @@ export function ImageUpload({ value, onChange, folder, className }: ImageUploadP
   return (
     <div className={`space-y-4 ${className}`}>
       {value ? (
-        <div className="relative w-full aspect-video rounded-lg overflow-hidden border-2 border-border neo-shadow">
+        <div className="relative w-full aspect-video rounded-lg overflow-hidden border border-border">
           <img
             src={value}
             alt="Upload"
@@ -78,7 +78,7 @@ export function ImageUpload({ value, onChange, folder, className }: ImageUploadP
           </Button>
         </div>
       ) : (
-        <div className="relative w-full aspect-video border-2 border-dashed border-border rounded-lg flex flex-col items-center justify-center gap-2 hover:bg-muted/50 transition-colors">
+        <div className="relative w-full aspect-video border border-dashed border-border rounded-lg flex flex-col items-center justify-center gap-2 hover:bg-muted/50 transition-colors">
           {isUploading ? (
             <Loader2 className="h-10 w-10 animate-spin text-muted-foreground" />
           ) : (

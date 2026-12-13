@@ -1,27 +1,14 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X, Globe, Moon, Sun, Download } from "lucide-react";
+import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+import { Globe, Moon, Sun, List, X } from "@phosphor-icons/react";
+
+import { cn } from "@/lib/utils";
+import { EASE_OUT_EXPO } from "@/lib/motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "next-themes";
-import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
-
-const NavLink = ({
-  href,
-  children,
-}: {
-  href: string;
-  children: React.ReactNode;
-}) => (
-  <a
-    href={href}
-    className="relative text-black font-bold hover:text-primary transition-colors duration-200 text-lg uppercase tracking-tight"
-  >
-    {children}
-    <span className="absolute -bottom-1 left-0 w-full h-[3px] bg-black scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out" />
-  </a>
-);
 
 const IconButton = ({
   onClick,
@@ -34,8 +21,9 @@ const IconButton = ({
 }) => (
   <button
     onClick={onClick}
-    className="relative text-black border-2 border-border p-2 bg-white hover:bg-accent transition-all duration-200 neo-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none active:translate-x-[4px] active:translate-y-[4px]"
     title={title}
+    aria-label={title}
+    className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground active:scale-[0.98]"
   >
     {children}
   </button>
@@ -45,7 +33,7 @@ const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { language, setLanguage, t } = useLanguage();
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -53,156 +41,112 @@ const Navigation = () => {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Section anchors only exist on the home page; elsewhere they lead back to it.
   const navLinks = [
-    { href: "#home", label: t("nav.home") },
-    { href: "#skills", label: t("nav.skills") },
-    { href: "#projects", label: t("nav.projects") },
-    { href: "#testimonials", label: t("nav.testimonials") },
-    { href: "#blog", label: t("nav.blog") },
-    { href: "#contact", label: t("nav.contact") },
+    { href: "/#skills", label: t("nav.skills") },
+    { href: "/#projects", label: t("nav.projects") },
+    { href: "/#testimonials", label: t("nav.testimonials") },
+    { href: "/#blog", label: t("nav.blog") },
+    { href: "/#contact", label: t("nav.contact") },
   ];
 
-  const mobileMenuVariants = {
-    hidden: { opacity: 0, y: -20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.2, ease: "linear" as const },
-    },
-    exit: {
-      opacity: 0,
-      y: -20,
-      transition: { duration: 0.2, ease: "linear" as const },
-    },
-  };
+  const isDark = resolvedTheme === "dark";
+  const languageTitle =
+    language === "en" ? "Switch to Vietnamese" : "Chuyển sang tiếng Anh";
+  const themeTitle = isDark ? "Switch to light mode" : "Switch to dark mode";
+
+  const controls = (
+    <>
+      <IconButton
+        onClick={() => setLanguage(language === "en" ? "vi" : "en")}
+        title={languageTitle}
+      >
+        <Globe size={18} weight="bold" />
+      </IconButton>
+      {mounted && (
+        <IconButton
+          onClick={() => setTheme(isDark ? "light" : "dark")}
+          title={themeTitle}
+        >
+          {isDark ? <Sun size={18} weight="bold" /> : <Moon size={18} weight="bold" />}
+        </IconButton>
+      )}
+    </>
+  );
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
-        isScrolled
-          ? "bg-background border-b-2 border-border py-2"
-          : "bg-transparent py-4"
-      }`}
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200",
+        isScrolled || isMobileMenuOpen
+          ? "border-border bg-background/80 backdrop-blur-md"
+          : "border-transparent bg-transparent",
+      )}
     >
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between">
-          <Link
-            href="/"
-            className="text-3xl font-black font-heading tracking-tighter uppercase border-2 border-border bg-primary text-white px-2 py-1 transform -rotate-2 hover:rotate-0 transition-transform duration-200 neo-shadow"
-          >
-            Viet Dev
-          </Link>
+      <div className="container mx-auto flex h-16 items-center justify-between px-4">
+        <Link
+          href="/"
+          className="font-heading text-xl tracking-tight text-foreground"
+        >
+          Viet Dev
+        </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8 bg-white border-2 border-border px-6 py-2 neo-shadow">
-            {navLinks.map((link) => (
-              <NavLink key={link.href} href={link.href}>
-                {link.label}
-              </NavLink>
-            ))}
-          </nav>
-
-          <div className="hidden md:flex items-center gap-4">
-            <IconButton
-              onClick={() => setLanguage(language === "en" ? "vi" : "en")}
-              title={
-                language === "en"
-                  ? "Switch to Vietnamese"
-                  : "Chuyển sang tiếng Anh"
-              }
+        <nav className="hidden items-center gap-8 md:flex">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
-              <Globe size={20} className="stroke-[2.5px]" />
-            </IconButton>
-            {mounted && (
-              <IconButton
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                title={
-                  theme === "dark"
-                    ? "Switch to light mode"
-                    : "Switch to dark mode"
-                }
-              >
-                {theme === "dark" ? <Sun size={20} className="stroke-[2.5px]" /> : <Moon size={20} className="stroke-[2.5px]" />}
-              </IconButton>
-            )}
-            {/* <a
-               href="/CV_VietDev.pdf"
-               download
-               className="hidden md:flex items-center gap-2 bg-primary text-primary-foreground font-bold px-4 py-2 border-2 border-border neo-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all uppercase text-sm ml-2"
-             >
-               <Download size={18} className="stroke-[3px]" />
-               Resume
-             </a> */}
-          </div>
+              {link.label}
+            </a>
+          ))}
+        </nav>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-black border-2 border-border p-2 bg-white neo-shadow active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? <X size={28} className="stroke-[3px]" /> : <Menu size={28} className="stroke-[3px]" />}
-          </button>
-        </div>
+        <div className="hidden items-center gap-1 md:flex">{controls}</div>
 
-        {/* Mobile Navigation */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              className="md:hidden absolute top-[100%] left-0 w-full h-[calc(100vh-80px)] bg-background border-t-2 border-border flex flex-col items-center justify-start pt-12"
-              variants={mobileMenuVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-            >
-              <nav className="flex flex-col gap-6 text-center w-full px-8">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="text-3xl font-black uppercase text-black hover:text-primary transition-colors duration-200 border-2 border-border bg-white p-4 neo-shadow w-full active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </nav>
-              <div className="flex items-center gap-6 mt-12">
-                <IconButton
-                  onClick={() => setLanguage(language === "en" ? "vi" : "en")}
-                  title={
-                    language === "en"
-                      ? "Switch to Vietnamese"
-                      : "Chuyển sang tiếng Anh"
-                  }
-                >
-                  <Globe size={32} className="stroke-[2.5px]" />
-                </IconButton>
-                {mounted && (
-                  <IconButton
-                    onClick={() =>
-                      setTheme(theme === "dark" ? "light" : "dark")
-                    }
-                    title={
-                      theme === "dark"
-                        ? "Switch to light mode"
-                        : "Switch to dark mode"
-                    }
-                  >
-                    {theme === "dark" ? <Sun size={32} className="stroke-[2.5px]" /> : <Moon size={32} className="stroke-[2.5px]" />}
-                  </IconButton>
-                )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <button
+          className="inline-flex h-9 w-9 items-center justify-center rounded-md text-foreground hover:bg-accent md:hidden"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMobileMenuOpen}
+        >
+          {isMobileMenuOpen ? <X size={20} weight="bold" /> : <List size={20} weight="bold" />}
+        </button>
       </div>
+
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            className="absolute left-0 top-full h-[calc(100dvh-4rem)] w-full border-t border-border bg-background md:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE_OUT_EXPO } }}
+            exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }}
+          >
+            <nav className="container mx-auto flex flex-col px-4 pt-6">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="border-b border-border py-4 font-heading text-2xl text-foreground"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+            <div className="container mx-auto mt-6 flex items-center gap-1 px-4">
+              {controls}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

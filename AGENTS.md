@@ -27,10 +27,12 @@ This is a Next.js (App Router) project integrated with Supabase for backend serv
 - **Framework:** Next.js 14+ (App Router). Use Server Components by default; add `"use client"` only when interactivity (hooks, event listeners) is required.
 - **Language:** TypeScript. Use strictly typed interfaces/types. Avoid `any` where possible, though strict mode is currently relaxed in `tsconfig.json`.
 - **Styling:** Tailwind CSS. Use utility classes. For complex conditional classes, use `cn()` utility (clsx + tailwind-merge).
+- **Visual style:** Minimalist / editorial (warm monochrome). Canvas `#FBFBFA`, text `#111111`, secondary `#787774`, 1px `#EAEAEA` borders, radius 8–12px, no heavy shadows, gradients or neon. Muted pastel accents (`bg-pastel-{red,blue,green,yellow}` / `.tag-*`) only for tags, inline code and small icon backgrounds. Prefer the utilities in `app/globals.css` (`card-minimal`, `card-hover`, `eyebrow`, `tag`, `ambient-spot`, `line-grid`) and motion presets in `src/lib/motion.ts`. Light is the default theme; dark is a warm counterpart.
+- **Icons:** `@phosphor-icons/react` (weight `bold`) on public pages; use `@phosphor-icons/react/dist/ssr` in Server Components. Lucide remains only inside `src/components/ui` and admin.
 - **Fonts:**
-  - `Space Grotesk` (sans-serif) for body text
-  - `JetBrains Mono` (monospace) for code
-  - `Playfair Display` (serif) for headings
+  - `Be Vietnam Pro` (sans-serif) for body text — has a Vietnamese subset (Geist does not)
+  - `JetBrains Mono` (monospace) for code and metadata
+  - `Playfair Display` (serif, regular weight, tight tracking) for headings
   - Fonts are configured in `app/layout.tsx` and available as CSS variables.
 - **UI Components:** Shadcn UI (Radix Primitives + Tailwind). Found in `src/components/ui`. Do not reinvent UI patterns; extend existing components.
 

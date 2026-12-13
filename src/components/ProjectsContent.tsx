@@ -2,19 +2,22 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import {
-  ExternalLink,
-  Github,
-  Search,
-  Rocket,
-} from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
-import { useLanguage } from "@/contexts/LanguageContext";
 import { motion } from "framer-motion";
+import {
+  ArrowSquareOut,
+  ArrowUpRight,
+  GithubLogo,
+  MagnifyingGlass,
+} from "@phosphor-icons/react";
+
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import { fadeUp, stagger } from "@/lib/motion";
+import { supabase } from "@/integrations/supabase/client";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface Project {
   id: string;
@@ -30,124 +33,88 @@ interface Project {
   created_at: string;
 }
 
-const ProjectCard = ({
-  project,
-  index,
-}: {
-  project: Project;
-  index: number;
-}) => {
+const PLACEHOLDER_IMAGE =
+  "https://placehold.co/1200x800/F7F6F3/787774?text=Project";
+
+const ProjectCard = ({ project }: { project: Project }) => {
   const { t } = useLanguage();
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.1 }}
-      className="group h-full flex flex-col bg-card border-2 border-border neo-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all duration-200"
+    <motion.article
+      variants={fadeUp}
+      className="group card-minimal card-hover flex h-full flex-col overflow-hidden"
     >
-      {/* Image container */}
       <Link
         href={`/project/${project.slug}`}
-        className="block relative border-b-2 border-border overflow-hidden bg-muted"
+        className="relative block aspect-[16/10] overflow-hidden border-b border-border bg-muted"
       >
-        <div className="relative aspect-video overflow-hidden">
-          <img
-            src={
-              project.thumbnail ||
-              project.image ||
-              "https://placehold.co/800x600/0D0D0D/FFF?text=Project"
-            }
-            alt={project.title}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-          />
-        </div>
-
-        {/* Category badge */}
-        <div className="absolute top-4 right-4 bg-primary text-primary-foreground border-2 border-border px-3 py-1 text-sm font-bold shadow-[2px_2px_0px_0px_hsl(var(--border))]">
-          <div className="flex items-center gap-2">
-            <Rocket className="w-4 h-4" />
-            {project.category}
-          </div>
-        </div>
+        <img
+          src={project.thumbnail || project.image || PLACEHOLDER_IMAGE}
+          alt={project.title}
+          loading="lazy"
+          className="img-muted h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.02]"
+        />
       </Link>
 
-      {/* Content */}
-      <div className="p-6 flex flex-col flex-grow">
-        {/* Title */}
+      <div className="flex flex-grow flex-col p-6">
+        <span className="eyebrow mb-3">{project.category}</span>
         <Link href={`/project/${project.slug}`} className="mb-3 block">
-          <h3 className="text-2xl font-bold font-heading leading-tight group-hover:text-primary transition-colors line-clamp-2">
-            {project.title}
-          </h3>
+          <h3 className="line-clamp-2 text-2xl text-foreground">{project.title}</h3>
         </Link>
-
-        {/* Description */}
-        <p className="text-muted-foreground line-clamp-3 mb-6 flex-grow">
+        <p className="mb-6 line-clamp-3 flex-grow text-sm leading-relaxed text-muted-foreground">
           {project.description}
         </p>
 
-        {/* Tech stack */}
         {project.tech_stack && project.tech_stack.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-6">
-            {project.tech_stack.slice(0, 4).map((tech, techIndex) => (
-              <span
-                key={techIndex}
-                className="px-2 py-1 bg-accent/10 text-accent-foreground border-2 border-border text-xs font-bold"
-              >
+          <div className="mb-6 flex flex-wrap gap-1.5">
+            {project.tech_stack.slice(0, 4).map((tech) => (
+              <span key={tech} className="tag tag-neutral">
                 {tech}
               </span>
             ))}
             {project.tech_stack.length > 4 && (
-              <span className="px-2 py-1 bg-muted text-muted-foreground border-2 border-border text-xs font-bold">
-                +{project.tech_stack.length - 4}
-              </span>
+              <span className="tag tag-neutral">+{project.tech_stack.length - 4}</span>
             )}
           </div>
         )}
 
-        {/* Action buttons */}
-        <div className="grid grid-cols-2 gap-3 pt-4 border-t-2 border-border mt-auto">
-          {project.demo_url ? (
-            <a
-              href={project.demo_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full"
-            >
-              <Button
-                size="sm"
-                className="w-full bg-primary text-primary-foreground border-2 border-border neo-shadow hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all"
+        <div className="mt-auto flex items-center gap-4 border-t border-border pt-4 text-sm">
+          <Link
+            href={`/project/${project.slug}`}
+            className="inline-flex items-center gap-1.5 text-foreground"
+          >
+            {t("project.readCaseStudy")}
+            <ArrowUpRight size={14} weight="bold" />
+          </Link>
+          <div className="ml-auto flex items-center gap-1">
+            {project.demo_url && (
+              <a
+                href={project.demo_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={t("projects.viewDemo")}
+                aria-label={t("projects.viewDemo")}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
-                <ExternalLink className="w-4 h-4 mr-2" />
-                {t("projects.viewDemo")}
-              </Button>
-            </a>
-          ) : (
-             <div className="w-full"></div>
-          )}
-          
-          {project.github_url ? (
-            <a
-              href={project.github_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full"
-            >
-              <Button
-                size="sm"
-                variant="outline"
-                className="w-full bg-background border-2 border-border neo-shadow hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all"
+                <ArrowSquareOut size={16} weight="bold" />
+              </a>
+            )}
+            {project.github_url && (
+              <a
+                href={project.github_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={t("projects.viewCode")}
+                aria-label={t("projects.viewCode")}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
-                <Github className="w-4 h-4 mr-2" />
-                {t("projects.viewCode")}
-              </Button>
-            </a>
-          ) : (
-            <div className="w-full"></div>
-          )}
+                <GithubLogo size={16} weight="bold" />
+              </a>
+            )}
+          </div>
         </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
 };
 
@@ -214,118 +181,108 @@ const ProjectsContent = () => {
     setFilteredProjects(filtered);
   }, [searchQuery, selectedCategory, projects]);
 
+  const stats = [
+    { value: `${projects.length}+`, label: t("stats.projects") },
+    { value: `${Math.max(categories.length - 1, 0)}+`, label: t("stats.categories") },
+    { value: "100K+", label: t("stats.linesOfCode") },
+  ];
+
+  const hasFilters = searchQuery !== "" || selectedCategory !== "All";
+
   return (
-    <div className="min-h-screen bg-background font-sans">
+    <div className="min-h-screen bg-background">
       <Navigation />
 
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20 border-b-2 border-border bg-background">
-        {/* Background Grid Pattern */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+      {/* Header */}
+      <section className="relative overflow-hidden border-b border-border">
+        <div aria-hidden className="pointer-events-none absolute inset-0 ambient-spot" />
+        <motion.div
+          className="container relative mx-auto max-w-5xl px-4 pb-16 pt-32 md:pb-20 md:pt-40"
+          variants={stagger}
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.p variants={fadeUp} className="eyebrow mb-4">
+            {t("projectsPage.badge")}
+          </motion.p>
+          <motion.h1 variants={fadeUp} className="max-w-3xl text-5xl text-foreground md:text-7xl" style={{ letterSpacing: "-0.04em" }}>
+            {t("projectsPage.heroTitle")}{" "}
+            <span className="italic">{t("projectsPage.heroTitleHighlight")}</span>
+          </motion.h1>
+          <motion.p variants={fadeUp} className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            {t("projectsPage.heroDesc")}
+          </motion.p>
 
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center max-w-4xl mx-auto space-y-8">
-            <div className="inline-block">
-              <span className="inline-flex items-center gap-2 bg-primary text-primary-foreground border-2 border-border px-4 py-2 text-sm font-bold neo-shadow">
-                <Rocket className="w-4 h-4" />
-                {t("projectsPage.badge")}
-              </span>
-            </div>
-
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold font-heading text-foreground">
-              {t("projectsPage.heroTitle")}{" "}
-              <span className="text-primary bg-primary/10 px-2 decoration-4 decoration-primary underline underline-offset-4">
-                {t("projectsPage.heroTitleHighlight")}
-              </span>
-            </h1>
-
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto font-medium">
-              {t("projectsPage.heroDesc")}
-            </p>
-
-            {/* Search bar */}
-            <div className="max-w-xl mx-auto relative">
-              <div className="relative flex items-center">
-                <Search className="absolute left-4 w-5 h-5 text-foreground/50" />
-                <Input
-                  type="text"
-                  placeholder={t("projectsPage.searchPlaceholder")}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-12 pr-4 py-6 bg-background border-2 border-border text-lg neo-shadow focus-visible:ring-0 focus-visible:ring-offset-0 focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-none transition-all placeholder:text-muted-foreground/70"
-                />
+          <motion.dl variants={fadeUp} className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-border pt-6">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <dt className="eyebrow">{stat.label}</dt>
+                <dd className="mt-1 font-heading text-3xl text-foreground">{stat.value}</dd>
               </div>
-            </div>
+            ))}
+          </motion.dl>
+        </motion.div>
+      </section>
 
-            {/* Category filter */}
-            <div className="flex flex-wrap justify-center gap-3 pt-4">
+      {/* Filters + grid */}
+      <section className="py-16 md:py-24">
+        <div className="container mx-auto max-w-5xl px-4">
+          <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-wrap gap-2">
               {categories.map((category) => (
                 <button
                   key={category}
                   onClick={() => setSelectedCategory(category)}
-                  className={`px-5 py-2 text-sm font-bold border-2 transition-all duration-200 ${
+                  className={cn(
+                    "rounded-full border px-3.5 py-1.5 text-sm transition-colors",
                     selectedCategory === category
-                      ? "bg-primary text-primary-foreground border-border neo-shadow translate-x-[-2px] translate-y-[-2px]"
-                      : "bg-background text-foreground border-border hover:border-primary hover:text-primary"
-                  }`}
+                      ? "border-foreground bg-foreground text-background"
+                      : "border-border text-muted-foreground hover:text-foreground",
+                  )}
                 >
                   {category === "All" ? t("projectsPage.all") : category}
                 </button>
               ))}
             </div>
-
-            {/* Stats */}
-            <div className="flex flex-wrap justify-center gap-8 pt-8 border-t-2 border-dashed border-border/50 mt-12 w-fit mx-auto px-8">
-              <div className="text-center">
-                <div className="text-4xl font-black text-primary">
-                  {projects.length}+
-                </div>
-                <div className="text-sm font-bold uppercase tracking-wider text-muted-foreground">{t("stats.projects")}</div>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-black text-accent">
-                  {categories.length - 1}+
-                </div>
-                <div className="text-sm font-bold uppercase tracking-wider text-muted-foreground">{t("stats.categories")}</div>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-black text-primary">100K+</div>
-                <div className="text-sm font-bold uppercase tracking-wider text-muted-foreground">{t("stats.linesOfCode")}</div>
-              </div>
+            <div className="relative w-full md:w-72">
+              <MagnifyingGlass
+                size={16}
+                weight="bold"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+              />
+              <Input
+                type="text"
+                placeholder={t("projectsPage.searchPlaceholder")}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-9"
+                aria-label={t("projectsPage.searchPlaceholder")}
+              />
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Projects Grid */}
-      <section className="py-20 relative bg-muted/30">
-        <div className="container mx-auto px-4">
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {[...Array(6)].map((_, i) => (
-                <div
-                  key={i}
-                  className="bg-background border-2 border-border h-[550px] animate-pulse neo-shadow"
-                />
+                <div key={i} className="card-minimal h-[440px] animate-pulse bg-muted" />
               ))}
             </div>
           ) : filteredProjects.length === 0 ? (
-            <div className="text-center py-20 bg-background border-2 border-border neo-shadow max-w-2xl mx-auto p-8">
-              <div className="text-6xl mb-6">🔍</div>
-              <h3 className="text-2xl font-bold mb-3 font-heading">{t("section.noProjects")}</h3>
-              <p className="text-muted-foreground text-lg mb-6">
-                {searchQuery || selectedCategory !== "All"
-                  ? t("projectsPage.tryAdjusting")
-                  : t("projectsPage.checkBack")}
+            <div className="card-minimal mx-auto max-w-xl px-8 py-16 text-center">
+              <div className="mx-auto mb-6 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                <MagnifyingGlass size={22} weight="bold" />
+              </div>
+              <h3 className="mb-3 text-2xl text-foreground">{t("section.noProjects")}</h3>
+              <p className="mb-6 text-sm text-muted-foreground">
+                {hasFilters ? t("projectsPage.tryAdjusting") : t("projectsPage.checkBack")}
               </p>
-              {(searchQuery || selectedCategory !== "All") && (
+              {hasFilters && (
                 <Button
+                  variant="outline"
                   onClick={() => {
                     setSearchQuery("");
                     setSelectedCategory("All");
                   }}
-                  variant="outline"
-                  className="border-2 border-border neo-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
                 >
                   {t("projectsPage.clearFilters")}
                 </Button>
@@ -333,57 +290,45 @@ const ProjectsContent = () => {
             </div>
           ) : (
             <>
-              <div className="mb-8 flex items-center justify-between border-b-2 border-border pb-4">
-                <p className="text-lg font-bold">
-                  {t("projectsPage.showing")}{" "}
-                  <span className="text-primary text-xl">
-                    {filteredProjects.length}
-                  </span>{" "}
-                  {filteredProjects.length !== 1 ? t("projectsPage.projects") : t("projectsPage.project")}
-                  {selectedCategory !== "All" && (
-                    <span>
-                      {" "}
-                      {t("projectsPage.in")}{" "}
-                      <span className="text-accent">
-                        {selectedCategory}
-                      </span>
-                    </span>
-                  )}
-                </p>
-              </div>
+              <p className="mb-6 font-mono text-xs text-muted-foreground">
+                {t("projectsPage.showing")} {filteredProjects.length}{" "}
+                {filteredProjects.length !== 1 ? t("projectsPage.projects") : t("projectsPage.project")}
+                {selectedCategory !== "All" && (
+                  <>
+                    {" "}
+                    {t("projectsPage.in")} {selectedCategory}
+                  </>
+                )}
+              </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {filteredProjects.map((project, index) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    index={index}
-                  />
+              <motion.div
+                key={`${selectedCategory}-${searchQuery}`}
+                variants={stagger}
+                initial="hidden"
+                animate="visible"
+                className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+              >
+                {filteredProjects.map((project) => (
+                  <ProjectCard key={project.id} project={project} />
                 ))}
-              </div>
+              </motion.div>
             </>
           )}
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 relative bg-primary text-primary-foreground border-t-2 border-border">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff12_1px,transparent_1px),linear-gradient(to_bottom,#ffffff12_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center max-w-3xl mx-auto space-y-8">
-            <h2 className="text-4xl md:text-5xl font-black font-heading leading-tight">
-              {t("section.haveProject")}
-            </h2>
-            <p className="text-xl text-primary-foreground/90 font-medium">
-              {t("section.haveProjectDesc")}
-            </p>
-            <Link href="/#contact">
-              <Button
-                size="lg"
-                className="text-lg px-8 py-6 bg-background text-foreground hover:bg-accent hover:text-accent-foreground border-2 border-border neo-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
-              >
-                {t("projectsPage.startProject")}
-              </Button>
+      {/* CTA */}
+      <section className="pb-24 md:pb-32">
+        <div className="container mx-auto max-w-5xl px-4">
+          <div className="card-minimal flex flex-col items-start gap-6 bg-muted p-8 md:flex-row md:items-center md:justify-between md:p-12">
+            <div className="max-w-xl">
+              <h2 className="text-3xl text-foreground md:text-4xl">{t("section.haveProject")}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+                {t("section.haveProjectDesc")}
+              </p>
+            </div>
+            <Link href="/#contact" className="shrink-0">
+              <Button size="lg">{t("projectsPage.startProject")}</Button>
             </Link>
           </div>
         </div>

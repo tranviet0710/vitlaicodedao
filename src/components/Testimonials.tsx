@@ -1,10 +1,13 @@
 'use client'
 
-import { useEffect, useState } from 'react';
-import { Star } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import { Star } from '@phosphor-icons/react';
+
+import SectionHeader from '@/components/SectionHeader';
+import { fadeUp, revealOnScroll, stagger } from '@/lib/motion';
 import { supabase } from '@/integrations/supabase/client';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { motion } from 'framer-motion';
 
 interface Testimonial {
   id: string;
@@ -15,50 +18,63 @@ interface Testimonial {
   client_avatar: string | null;
 }
 
-const TestimonialCard = ({ testimonial, index }: { testimonial: Testimonial, index: number }) => {
-  const cardVariants = {
-    hidden: { y: 50, opacity: 0 },
-    visible: { 
-      y: 0, 
-      opacity: 1,
-      transition: { delay: index * 0.15, type: 'spring' as const, stiffness: 100 }
-    },
-  };
+const avatarFallback = (name: string) =>
+  `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(name)}&backgroundColor=f7f6f3&textColor=787774`;
+
+/**
+ * Stored avatar URLs (e.g. signed LinkedIn links) expire. An image can fail
+ * before hydration, when `onError` is not attached yet, so the state is also
+ * checked once on mount.
+ */
+const Avatar = ({ src, name }: { src: string | null; name: string }) => {
+  const fallback = avatarFallback(name);
+  const [current, setCurrent] = useState(src || fallback);
+  const ref = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const img = ref.current;
+    if (img && img.complete && img.naturalWidth === 0) setCurrent(fallback);
+  }, [fallback]);
 
   return (
-    <motion.div
-      variants={cardVariants}
-      className="relative p-8 bg-background border-2 border-border neo-shadow group"
-    >
-      
-      <div className="relative z-10">
-        <div className="flex items-center gap-4 mb-6">
-          <div className="relative w-16 h-16 rounded-full border-2 border-border overflow-hidden">
-            <img
-              src={testimonial.client_avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${testimonial.client_name}`}
-              alt={testimonial.client_name}
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div>
-            <h4 className="font-bold text-lg font-heading">{testimonial.client_name}</h4>
-            <p className="text-sm font-medium text-muted-foreground">{testimonial.client_role}</p>
-          </div>
-        </div>
-        <div className="flex gap-1 mb-4">
-          {[...Array(5)].map((_, i) => (
-            <Star 
-              key={i} 
-              className={`w-5 h-5 ${i < testimonial.rating ? 'text-primary fill-primary' : 'text-muted stroke-muted-foreground'}`} 
-            />
-          ))}
-        </div>
-        <p className="text-foreground italic leading-relaxed font-medium">"{testimonial.content}"</p>
-      </div>
-    </motion.div>
+    <img
+      ref={ref}
+      src={current}
+      alt={name}
+      loading="lazy"
+      onError={() => setCurrent(fallback)}
+      className="img-muted h-10 w-10 rounded-full border border-border object-cover"
+    />
   );
 };
 
+const TestimonialCard = ({ testimonial }: { testimonial: Testimonial }) => (
+  <motion.figure
+    variants={fadeUp}
+    className="flex flex-col border-t border-border pt-8"
+  >
+    <div className="mb-5 flex gap-0.5" aria-label={`${testimonial.rating} / 5`}>
+      {[...Array(5)].map((_, i) => (
+        <Star
+          key={i}
+          size={14}
+          weight="fill"
+          className={i < testimonial.rating ? 'text-foreground' : 'text-border'}
+        />
+      ))}
+    </div>
+    <blockquote className="mb-8 font-heading text-lg leading-relaxed tracking-tight text-foreground md:text-xl">
+      &ldquo;{testimonial.content}&rdquo;
+    </blockquote>
+    <figcaption className="mt-auto flex items-center gap-3">
+      <Avatar src={testimonial.client_avatar} name={testimonial.client_name} />
+      <div>
+        <p className="text-sm font-medium text-foreground">{testimonial.client_name}</p>
+        <p className="text-sm text-muted-foreground">{testimonial.client_role}</p>
+      </div>
+    </figcaption>
+  </motion.figure>
+);
 
 const Testimonials = () => {
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
@@ -84,48 +100,34 @@ const Testimonials = () => {
     fetchTestimonials();
   }, []);
   
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { 
-      opacity: 1,
-      transition: { staggerChildren: 0.1 }
-    },
-  };
-
   return (
-    <section id="testimonials" className="py-20 md:py-32 relative overflow-hidden bg-background border-t-2 border-border">
-      <div className="container mx-auto px-4">
-        <motion.div 
-          className="text-center mb-16"
-          initial={{ y: 20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="mb-4 font-heading text-4xl md:text-5xl font-black uppercase tracking-tight">
-            {t('testimonials.title')} <span className="text-primary">{t('testimonials.titleHighlight')}</span>
-          </h2>
-          <p className="text-xl text-foreground font-medium max-w-2xl mx-auto">
-            {t('testimonials.description')}
-          </p>
-        </motion.div>
+    <section id="testimonials" className="border-t border-border bg-card py-24 md:py-32">
+      <div className="container mx-auto max-w-5xl px-4">
+        <SectionHeader
+          eyebrow={t('nav.testimonials')}
+          title={
+            <>
+              {t('testimonials.title')}{' '}
+              <span className="italic">{t('testimonials.titleHighlight')}</span>
+            </>
+          }
+          description={t('testimonials.description')}
+        />
 
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 gap-x-12 gap-y-16 md:grid-cols-2">
             {[...Array(2)].map((_, i) => (
-              <div key={i} className="bg-background border-2 border-border p-8 h-64 neo-shadow animate-pulse" />
+              <div key={i} className="h-56 animate-pulse rounded-lg bg-muted" />
             ))}
           </div>
         ) : (
-          <motion.div 
-            className="grid grid-cols-1 md:grid-cols-2 gap-8"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
+          <motion.div
+            {...revealOnScroll}
+            variants={stagger}
+            className="grid grid-cols-1 gap-x-12 gap-y-16 md:grid-cols-2"
           >
-            {testimonials.map((testimonial, index) => (
-              <TestimonialCard key={testimonial.id} testimonial={testimonial} index={index} />
+            {testimonials.map((testimonial) => (
+              <TestimonialCard key={testimonial.id} testimonial={testimonial} />
             ))}
           </motion.div>
         )}

@@ -34,11 +34,11 @@ export function ReadingProgress() {
 
   return (
     <div
-      className="fixed inset-x-0 top-0 z-[60] h-1 bg-transparent"
+      className="fixed inset-x-0 top-0 z-[60] h-px bg-transparent"
       aria-hidden="true"
     >
       <div
-        className="h-full bg-primary transition-[width] duration-75 ease-out"
+        className="h-full bg-foreground transition-[width] duration-75 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>

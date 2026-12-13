@@ -2,82 +2,97 @@
 @tailwind components;
 @tailwind utilities;
 
-/* 
-  ✨ VIET DEV DESIGN SYSTEM ✨
-  Neo-Brutalism Theme
+/*
+  VIET DEV DESIGN SYSTEM — Minimalist / Editorial
+  Warm monochrome, 1px hairlines, flat surfaces, muted pastel accents.
+  Light is the primary theme; dark is a warm low-contrast counterpart.
 */
 
 @layer base {
   :root {
-    /* Neo-Brutalism Light */
-    --background: 47 88% 88%; /* Light Yellow/Beige Paper */
-    --foreground: 0 0% 0%;    /* Pure Black */
-    
-    --card: 0 0% 100%;        /* White */
-    --card-foreground: 0 0% 0%;
-    
+    --background: 60 11% 98%;       /* #FBFBFA warm off-white canvas */
+    --foreground: 0 0% 7%;          /* #111111 */
+
+    --card: 0 0% 100%;              /* #FFFFFF */
+    --card-foreground: 0 0% 7%;
+
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 0%;
-    
-    --primary: 250 100% 65%;  /* Vibrant Violet */
+    --popover-foreground: 0 0% 7%;
+
+    --primary: 0 0% 7%;             /* #111111 — buttons */
     --primary-foreground: 0 0% 100%;
-    
-    --secondary: 180 100% 50%; /* Cyan */
-    --secondary-foreground: 0 0% 0%;
-    
-    --muted: 0 0% 90%;
-    --muted-foreground: 0 0% 40%;
-    
-    --accent: 320 100% 70%;   /* Hot Pink */
-    --accent-foreground: 0 0% 0%;
-    
-    --destructive: 0 100% 50%; /* Red */
+
+    --secondary: 45 20% 96%;        /* #F7F6F3 */
+    --secondary-foreground: 0 0% 7%;
+
+    --muted: 45 20% 96%;            /* #F7F6F3 */
+    --muted-foreground: 45 2% 46%;  /* #787774 */
+
+    --accent: 45 14% 94%;           /* hover surface */
+    --accent-foreground: 0 0% 7%;
+
+    --destructive: 1 56% 40%;       /* #9F2F2D */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 0%;        /* Black Borders */
-    --input: 0 0% 0%;
-    --ring: 0 0% 0%;
-    
-    --radius: 0rem;           /* NO ROUNDED CORNERS */
-    
-    /* Custom gradient colors for backward compatibility/optional use */
-    --gradient-start: 250 100% 65%;
-    --gradient-mid: 320 100% 70%;
-    --gradient-end: 180 100% 50%;
+    --border: 0 0% 92%;             /* #EAEAEA */
+    --input: 0 0% 92%;
+    --ring: 0 0% 7%;
+
+    --radius: 0.5rem;               /* 8px */
+
+    /* Muted pastel accents — tags, inline code, small icon backgrounds only */
+    --pastel-red-bg: #fdebec;
+    --pastel-red-fg: #9f2f2d;
+    --pastel-blue-bg: #e1f3fe;
+    --pastel-blue-fg: #1f6c9f;
+    --pastel-green-bg: #edf3ec;
+    --pastel-green-fg: #346538;
+    --pastel-yellow-bg: #fbf3db;
+    --pastel-yellow-fg: #956400;
+
+    --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .dark {
-    /* For now, mapping dark mode to the same high contrast look or slightly inverted
-       Neo-brutalism usually sticks to one bold theme, but let's provide a dark variant 
-       that is high contrast black/white/neon.
-    */
-    --background: 0 0% 5%;
-    --foreground: 0 0% 100%;
-    
-    --card: 0 0% 0%;
-    --card-foreground: 0 0% 100%;
-    
-    --popover: 0 0% 0%;
-    --popover-foreground: 0 0% 100%;
-    
-    --primary: 250 100% 65%;
-    --primary-foreground: 0 0% 100%;
-    
-    --secondary: 180 100% 50%;
-    --secondary-foreground: 0 0% 100%;
-    
-    --muted: 0 0% 20%;
-    --muted-foreground: 0 0% 80%;
-    
-    --accent: 320 100% 70%;
-    --accent-foreground: 0 0% 100%;
-    
-    --destructive: 0 100% 50%;
-    --destructive-foreground: 0 0% 100%;
-    
-    --border: 0 0% 30%;
-    --input: 0 0% 30%;
-    --ring: 250 100% 65%;
+    --background: 0 0% 10%;         /* #191919 */
+    --foreground: 60 3% 93%;        /* #EDEDEC */
+
+    --card: 0 0% 12.5%;             /* #202020 */
+    --card-foreground: 60 3% 93%;
+
+    --popover: 0 0% 12.5%;
+    --popover-foreground: 60 3% 93%;
+
+    --primary: 60 3% 93%;
+    --primary-foreground: 0 0% 7%;
+
+    --secondary: 0 0% 14.5%;
+    --secondary-foreground: 60 3% 93%;
+
+    --muted: 0 0% 14.5%;
+    --muted-foreground: 45 2% 60%;  /* #9B9A97 */
+
+    --accent: 0 0% 16%;
+    --accent-foreground: 60 3% 93%;
+
+    --destructive: 1 70% 68%;
+    --destructive-foreground: 0 0% 7%;
+
+    --border: 0 0% 17%;             /* ≈ rgba(255,255,255,0.08) on canvas */
+    --input: 0 0% 17%;
+    --ring: 60 3% 93%;
+
+    --pastel-red-bg: #3a2524;
+    --pastel-red-fg: #f2aeac;
+    --pastel-blue-bg: #1d2f3b;
+    --pastel-blue-fg: #94c9ee;
+    --pastel-green-bg: #233024;
+    --pastel-green-fg: #a7cfa3;
+    --pastel-yellow-bg: #362e1e;
+    --pastel-yellow-fg: #e6c67f;
+
+    --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.25);
   }
 }
 
@@ -86,181 +101,210 @@
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground;
-    font-family: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-feature-settings: 'cv11', 'ss01';
-    font-variant-numeric: proportional-nums;
+  html {
+    scroll-behavior: smooth;
   }
 
-  /* Heading hierarchy with elegant serif font */
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans), 'SF Pro Display', 'Helvetica Neue', system-ui, sans-serif;
+    line-height: 1.6;
+    font-feature-settings: 'ss01';
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Editorial serif headings: regular weight, tight tracking */
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-playfair), Georgia, serif;
-    @apply font-bold tracking-tight;
-    letter-spacing: -0.02em;
+    font-family: var(--font-playfair), 'Newsreader', Georgia, serif;
+    @apply font-normal;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
   }
 
   h1 {
     @apply text-4xl md:text-6xl lg:text-7xl;
-    line-height: 1.1;
   }
 
   h2 {
-    @apply text-3xl md:text-5xl lg:text-6xl;
-    line-height: 1.2;
+    @apply text-3xl md:text-5xl;
   }
 
   h3 {
-    @apply text-2xl md:text-3xl lg:text-4xl;
-    line-height: 1.3;
+    @apply text-2xl md:text-3xl;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
   }
 
   h4 {
     @apply text-xl md:text-2xl;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
   }
 
-  /* Code and technical text */
-  code, pre, kbd, .font-mono {
-    font-family: var(--font-jetbrains-mono), 'Courier New', monospace;
+  code, pre, kbd, samp, .font-mono {
+    font-family: var(--font-jetbrains-mono), 'SF Mono', ui-monospace, monospace;
   }
 
-  /* Smooth scrolling */
-  html {
-    scroll-behavior: smooth;
+  kbd {
+    @apply inline-flex items-center rounded border border-border bg-muted px-1.5 py-0.5 text-xs text-foreground;
   }
-  
-  /* Selection styles */
+
   ::selection {
-    @apply bg-primary text-primary-foreground;
+    background-color: hsl(var(--foreground) / 0.1);
+    color: hsl(var(--foreground));
   }
 }
 
 @layer utilities {
-  /* Neo-Brutalism Utilities */
-  
-  /* NOTE: --border holds raw HSL components ("0 0% 0%"), so it must be wrapped
-     in hsl(). Passing it bare made these declarations invalid at computed-value
-     time, which silently resolved every neo shadow to `none`. */
-  .neo-shadow {
-    box-shadow: 4px 4px 0px 0px hsl(var(--border));
+  /* ---------- Minimal primitives ---------- */
+
+  /* Hairline card: 1px border, 12px radius, flat */
+  .card-minimal {
+    @apply rounded-xl border border-border bg-card text-card-foreground;
   }
 
-  .neo-shadow-sm {
-    box-shadow: 2px 2px 0px 0px hsl(var(--border));
-  }
-
-  .neo-shadow-lg {
-    box-shadow: 8px 8px 0px 0px hsl(var(--border));
-  }
-
-  .neo-border {
-    @apply border-2 border-border;
-  }
-
-  /* Redefined Legacy Classes to be "Hard" */
-  
-  .gradient-text {
-    @apply text-primary font-black;
-    /* Removed actual gradient, made it flat color for neo-brutalism consistency */
-  }
-
-  .gradient-border {
-    @apply border-4 border-border;
-    /* Removed gradient border */
-  }
-
-  /* 🎨 Card Styles - Hardened */
+  /* Near-invisible lift on hover */
   .card-hover {
-    @apply transition-transform duration-200 ease-linear;
-    @apply hover:translate-x-[-2px] hover:translate-y-[-2px];
-    @apply hover:shadow-[6px_6px_0px_0px_hsl(var(--border))];
-    @apply active:translate-x-[0px] active:translate-y-[0px] active:shadow-[2px_2px_0px_0px_hsl(var(--border))];
+    transition: box-shadow 200ms ease, border-color 200ms ease;
+  }
+  .card-hover:hover {
+    box-shadow: var(--shadow-soft);
+    border-color: hsl(var(--foreground) / 0.12);
   }
 
+  /* Small uppercase mono label above section headings */
+  .eyebrow {
+    @apply font-mono text-xs uppercase text-muted-foreground;
+    letter-spacing: 0.08em;
+  }
+
+  /* Pill tags with muted pastel fills */
+  .tag {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium uppercase leading-5;
+    letter-spacing: 0.05em;
+  }
+  .tag-neutral { @apply bg-muted text-muted-foreground; }
+  .tag-red     { background-color: var(--pastel-red-bg);    color: var(--pastel-red-fg); }
+  .tag-blue    { background-color: var(--pastel-blue-bg);   color: var(--pastel-blue-fg); }
+  .tag-green   { background-color: var(--pastel-green-bg);  color: var(--pastel-green-fg); }
+  .tag-yellow  { background-color: var(--pastel-yellow-bg); color: var(--pastel-yellow-fg); }
+
+  /* Underline-on-hover text link */
+  .link-subtle {
+    @apply text-foreground underline decoration-border underline-offset-4 transition-colors;
+  }
+  .link-subtle:hover {
+    text-decoration-color: hsl(var(--foreground));
+  }
+
+  /* Faint warm light spot so large sections never feel flat */
+  .ambient-spot {
+    background-image:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(214, 170, 110, 0.07), transparent 70%);
+  }
+  .dark .ambient-spot {
+    background-image:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(214, 170, 110, 0.05), transparent 70%);
+  }
+
+  /* Faint geometric line grid, faded at the edges */
+  .line-grid {
+    background-image:
+      linear-gradient(hsl(var(--foreground) / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--foreground) / 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+  }
+
+  /* Soft desaturation for imagery */
+  .img-muted {
+    filter: saturate(0.85) contrast(0.98);
+  }
+
+  /* ---------- Legacy aliases ----------
+     The admin area still uses these neo-brutalism class names. They now map
+     onto the minimal look instead of hard offset shadows. */
+  .neo-shadow,
+  .neo-shadow-sm,
+  .neo-shadow-lg {
+    box-shadow: none;
+  }
+  .neo-border {
+    @apply border border-border;
+  }
+  .gradient-text {
+    @apply text-foreground;
+  }
+  .gradient-border {
+    @apply border border-border;
+  }
   .card-glow {
-    /* Removed glow, just use standard card style */
-    @apply bg-card text-card-foreground border-2 border-border;
+    @apply rounded-xl border border-border bg-card text-card-foreground;
   }
-
   .glass-effect {
-    /* Removed blur, made solid */
-    @apply bg-background border-2 border-border shadow-[4px_4px_0px_0px_hsl(var(--border))];
+    @apply border border-border bg-background/80 backdrop-blur;
   }
-
-  /* 💫 Text Effects - Hardened */
-  .text-shadow {
-    text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
-  }
-
-  .text-glow {
-    /* Removed soft glow */
-    text-shadow: 2px 2px 0px hsl(var(--primary));
-  }
-
+  .text-shadow,
+  .text-glow,
   .neon-text {
-    /* Hard shadow instead of neon blur */
-    text-shadow: 3px 3px 0px hsl(var(--primary));
+    text-shadow: none;
   }
 }
 
 /*
-  ✍️ BLOG RICH CONTENT
+  BLOG RICH CONTENT
   Class names here are the allowlist enforced by src/lib/markdown-schema.ts.
   Adding a new one means adding it there too, or the sanitizer strips it.
 */
 @layer components {
-  /* Highlighter pens */
+  /* Highlighter pens — muted pastel fills */
   .hl-yellow,
   .hl-green,
   .hl-blue,
   .hl-pink,
   .hl-violet {
-    @apply px-1 py-0.5 font-medium;
-    color: hsl(0 0% 0%);
+    @apply rounded-sm px-1 py-0.5;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
-  .hl-yellow { background-color: hsl(50 100% 60%); }
-  .hl-green  { background-color: hsl(140 80% 60%); }
-  .hl-blue   { background-color: hsl(200 100% 65%); }
-  .hl-pink   { background-color: hsl(320 100% 72%); }
-  .hl-violet { background-color: hsl(250 100% 75%); }
+  .hl-yellow { background-color: var(--pastel-yellow-bg); color: var(--pastel-yellow-fg); }
+  .hl-green  { background-color: var(--pastel-green-bg);  color: var(--pastel-green-fg); }
+  .hl-blue   { background-color: var(--pastel-blue-bg);   color: var(--pastel-blue-fg); }
+  .hl-pink   { background-color: var(--pastel-red-bg);    color: var(--pastel-red-fg); }
+  .hl-violet { background-color: #efeaf6; color: #5b4a7a; }
+  .dark .hl-violet { background-color: #2c2636; color: #c9b8e6; }
 
-  /* Inline text colours */
-  .tx-violet { color: hsl(250 100% 65%); @apply font-semibold; }
-  .tx-cyan   { color: hsl(185 100% 38%); @apply font-semibold; }
-  .tx-pink   { color: hsl(320 100% 55%); @apply font-semibold; }
-  .tx-green  { color: hsl(145 75% 38%); @apply font-semibold; }
-  .tx-red    { color: hsl(0 90% 52%); @apply font-semibold; }
+  /* Inline text colours — desaturated */
+  .tx-violet { color: #6b5a8e; @apply font-medium; }
+  .tx-cyan   { color: var(--pastel-blue-fg); @apply font-medium; }
+  .tx-pink   { color: #a3466e; @apply font-medium; }
+  .tx-green  { color: var(--pastel-green-fg); @apply font-medium; }
+  .tx-red    { color: var(--pastel-red-fg); @apply font-medium; }
   .tx-muted  { @apply text-muted-foreground; }
 
-  .dark .tx-cyan  { color: hsl(180 100% 60%); }
-  .dark .tx-green { color: hsl(145 80% 58%); }
-  .dark .tx-red   { color: hsl(0 100% 68%); }
-  .dark .tx-pink  { color: hsl(320 100% 72%); }
+  .dark .tx-violet { color: #c4b3e3; }
+  .dark .tx-pink   { color: #e8a6c2; }
 
-  /* Callout boxes */
+  /* Callout boxes — hairline border with a pastel tint */
   .callout {
-    @apply my-8 border-2 border-border bg-card p-5 pl-6;
-    box-shadow: 4px 4px 0px 0px hsl(var(--border));
-    border-left-width: 8px;
+    @apply my-8 rounded-lg border border-border bg-muted p-5;
   }
   .callout > :first-child { @apply mt-0; }
   .callout > :last-child { @apply mb-0; }
-  .callout-info   { border-left-color: hsl(200 100% 50%); }
-  .callout-tip    { border-left-color: hsl(145 75% 45%); }
-  .callout-warn   { border-left-color: hsl(40 100% 50%); }
-  .callout-danger { border-left-color: hsl(0 90% 55%); }
+  .callout-info   { background-color: var(--pastel-blue-bg);   border-color: transparent; }
+  .callout-tip    { background-color: var(--pastel-green-bg);  border-color: transparent; }
+  .callout-warn   { background-color: var(--pastel-yellow-bg); border-color: transparent; }
+  .callout-danger { background-color: var(--pastel-red-bg);    border-color: transparent; }
 
   /* Paragraph lead-in */
   .lead {
-    @apply text-xl leading-relaxed text-foreground/80 md:text-2xl;
+    @apply text-xl leading-relaxed text-muted-foreground md:text-2xl;
   }
 
-  /* Images inside articles */
+  /* Images inside articles (class name kept for the sanitizer allowlist) */
   .neo-img {
-    @apply my-8 border-2 border-border bg-card;
-    box-shadow: 4px 4px 0px 0px hsl(var(--border));
+    @apply my-8 rounded-lg border border-border bg-card;
   }
   .img-full   { @apply w-full; }
   .img-lg     { max-width: 100%; }

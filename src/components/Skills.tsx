@@ -1,87 +1,122 @@
 'use client'
 
-import { Code2, Database, Globe, Smartphone, Cloud, Brain, Server, Layers, Shield } from 'lucide-react';
-import { useLanguage } from '@/contexts/LanguageContext';
 import { motion } from 'framer-motion';
+import { Brain, Browser, HardDrives, TreeStructure, type Icon } from '@phosphor-icons/react';
 
-const TechRadarItem = ({ category, skills, index }: { category: string, skills: string[], index: number }) => {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.1 }}
-      className="mb-8"
-    >
-      <h3 className="text-xl font-black uppercase mb-4 border-b-2 border-border pb-2 inline-block">
-        {category}
-      </h3>
-      <div className="flex flex-wrap gap-3">
-        {skills.map((skill, i) => (
-          <div key={i} className="group relative">
-             <div className="px-4 py-2 bg-white border-2 border-border text-black font-mono font-bold text-sm neo-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all cursor-default">
-               {skill}
-             </div>
-          </div>
-        ))}
-      </div>
-    </motion.div>
-  );
+import SectionHeader from '@/components/SectionHeader';
+import { cn } from '@/lib/utils';
+import { fadeUp, revealOnScroll, stagger } from '@/lib/motion';
+import { useLanguage } from '@/contexts/LanguageContext';
+
+type Accent = 'blue' | 'green' | 'yellow' | 'red';
+
+const accentClasses: Record<Accent, string> = {
+  blue: 'bg-pastel-blue text-pastel-blue-foreground',
+  green: 'bg-pastel-green text-pastel-green-foreground',
+  yellow: 'bg-pastel-yellow text-pastel-yellow-foreground',
+  red: 'bg-pastel-red text-pastel-red-foreground',
 };
+
+const SkillCard = ({
+  category,
+  skills,
+  icon: IconComponent,
+  accent,
+  className,
+}: {
+  category: string;
+  skills: string[];
+  icon: Icon;
+  accent: Accent;
+  className?: string;
+}) => (
+  <motion.div
+    variants={fadeUp}
+    className={cn('card-minimal card-hover flex flex-col p-6 md:p-8', className)}
+  >
+    <div className={cn('mb-6 inline-flex h-10 w-10 items-center justify-center rounded-lg', accentClasses[accent])}>
+      <IconComponent size={20} weight="bold" />
+    </div>
+    <h3 className="mb-5 text-2xl text-foreground">{category}</h3>
+    <ul className="mt-auto flex flex-wrap gap-2">
+      {skills.map((skill) => (
+        <li
+          key={skill}
+          className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
+        >
+          {skill}
+        </li>
+      ))}
+    </ul>
+  </motion.div>
+);
 
 const Skills = () => {
   const { t } = useLanguage();
 
-  const categories = [
+  // Asymmetric bento: wide / narrow on the first row, narrow / wide on the second.
+  const categories: {
+    name: string;
+    skills: string[];
+    icon: Icon;
+    accent: Accent;
+    span: string;
+  }[] = [
     {
       name: t("skills.cat.architecture"),
-      skills: ["Microservices", "Event-Driven Design", "Domain-Driven Design (DDD)", "Serverless", "System Design"]
+      skills: ["Microservices", "Event-Driven Design", "Domain-Driven Design (DDD)", "Serverless", "System Design"],
+      icon: TreeStructure,
+      accent: 'blue',
+      span: 'md:col-span-4',
     },
     {
-        name: t("skills.cat.backend"),
-        skills: ["Node.js", "Go", "PostgreSQL", "Redis", "Docker", "Kubernetes", "AWS"]
+      name: t("skills.cat.backend"),
+      skills: ["Node.js", "Go", "PostgreSQL", "Redis", "Docker", "Kubernetes", "AWS"],
+      icon: HardDrives,
+      accent: 'green',
+      span: 'md:col-span-2',
     },
     {
-        name: t("skills.cat.frontend"),
-        skills: ["React", "Next.js", "TypeScript", "Performance Tuning", "State Management"]
+      name: t("skills.cat.frontend"),
+      skills: ["React", "Next.js", "TypeScript", "Performance Tuning", "State Management"],
+      icon: Browser,
+      accent: 'yellow',
+      span: 'md:col-span-2',
     },
     {
-        name: t("skills.cat.ai"),
-        skills: ["RAG Pipelines", "Vector Databases", "LangChain", "ETL Processes", "Python"]
-    }
+      name: t("skills.cat.ai"),
+      skills: ["RAG Pipelines", "Vector Databases", "LangChain", "ETL Processes", "Python"],
+      icon: Brain,
+      accent: 'red',
+      span: 'md:col-span-4',
+    },
   ];
 
   return (
-    <section id="skills" className="py-20 md:py-32 bg-accent/10 border-t-2 border-border relative">
-       {/* Decorative Elements */}
-       <div className="absolute right-0 top-0 p-4 opacity-20 pointer-events-none">
-          <Brain size={200} strokeWidth={0.5} />
-       </div>
+    <section id="skills" className="border-t border-border py-24 md:py-32">
+      <div className="container mx-auto max-w-5xl px-4">
+        <SectionHeader
+          eyebrow={t("skills.capabilities")}
+          title={t("skills.techRadar")}
+          description={t("skills.techRadarDesc")}
+        />
 
-      <div className="container mx-auto px-4 relative z-10">
         <motion.div
-          className="text-center mb-16"
-          initial={{ y: 20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.5 }}
+          {...revealOnScroll}
+          variants={stagger}
+          className="grid grid-cols-1 gap-4 md:grid-cols-6"
         >
-          <div className="inline-block bg-primary text-primary-foreground px-4 py-1 font-bold uppercase tracking-wider mb-4 border-2 border-border neo-shadow">
-            {t("skills.capabilities")}
-          </div>
-          <h2 className="text-4xl md:text-5xl font-black uppercase mb-6 font-heading">
-             {t("skills.techRadar")}
-          </h2>
-          <p className="text-xl font-medium max-w-2xl mx-auto leading-relaxed">
-             {t("skills.techRadarDesc")}
-          </p>
+          {categories.map((cat) => (
+            <SkillCard
+              key={cat.name}
+              category={cat.name}
+              skills={cat.skills}
+              icon={cat.icon}
+              accent={cat.accent}
+              className={cat.span}
+            />
+          ))}
         </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
-           {categories.map((cat, i) => (
-              <TechRadarItem key={i} category={cat.name} skills={cat.skills} index={i} />
-           ))}
-        </div>
       </div>
     </section>
   );

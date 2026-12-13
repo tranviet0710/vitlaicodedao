@@ -1,13 +1,9 @@
 export default function Loading() {
   return (
-    <div className="flex h-screen w-full items-center justify-center">
-      <div className="text-center">
-        <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-current border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]" role="status">
-          <span className="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">
-            Loading...
-          </span>
-        </div>
-        <p className="mt-4 text-lg">Loading...</p>
+    <div className="flex h-screen w-full items-center justify-center bg-background">
+      <div className="flex flex-col items-center gap-4" role="status">
+        <div className="h-5 w-5 animate-spin rounded-full border border-foreground/15 border-t-foreground motion-reduce:animate-[spin_1.5s_linear_infinite]" />
+        <p className="eyebrow">Loading</p>
       </div>
     </div>
   )

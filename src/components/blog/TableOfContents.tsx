@@ -1,4 +1,4 @@
-import { List } from "lucide-react";
+import { ListBullets } from "@phosphor-icons/react/dist/ssr";
 import { extractHeadings } from "@/lib/slugify";
 
 /**
@@ -14,14 +14,14 @@ export function TableOfContents({ content }: { content: string }) {
   return (
     <details
       open
-      className="neo-shadow mb-12 border-2 border-border bg-card p-5 [&_summary::-webkit-details-marker]:hidden"
+      className="mb-12 rounded-lg border border-border bg-card p-5 [&_summary::-webkit-details-marker]:hidden"
     >
-      <summary className="flex cursor-pointer list-none items-center gap-2 font-heading text-lg font-bold">
-        <List className="h-5 w-5 text-primary" />
+      <summary className="eyebrow flex cursor-pointer list-none items-center gap-2">
+        <ListBullets size={14} weight="bold" />
         Nội dung bài viết
       </summary>
       <nav aria-label="Table of contents">
-        <ol className="mt-4 space-y-2 border-t-2 border-border pt-4">
+        <ol className="mt-4 space-y-2 border-t border-border pt-4">
           {headings.map((heading, index) => (
             <li
               key={`${heading.id}-${index}`}
@@ -29,7 +29,7 @@ export function TableOfContents({ content }: { content: string }) {
             >
               <a
                 href={`#${heading.id}`}
-                className="text-sm text-foreground/80 underline-offset-4 transition-colors hover:text-primary hover:underline"
+                className="text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
               >
                 {heading.text}
               </a>
