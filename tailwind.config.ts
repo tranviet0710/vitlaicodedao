@@ -47,24 +47,26 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        pastel: {
+          red: { DEFAULT: "var(--pastel-red-bg)", foreground: "var(--pastel-red-fg)" },
+          blue: { DEFAULT: "var(--pastel-blue-bg)", foreground: "var(--pastel-blue-fg)" },
+          green: { DEFAULT: "var(--pastel-green-bg)", foreground: "var(--pastel-green-fg)" },
+          yellow: { DEFAULT: "var(--pastel-yellow-bg)", foreground: "var(--pastel-yellow-fg)" },
+        },
       },
       fontFamily: {
-        sans: ['var(--font-space-grotesk)', 'system-ui', 'sans-serif'],
-        heading: ['var(--font-playfair)', 'Georgia', 'serif'],
-        mono: ['var(--font-jetbrains-mono)', 'Courier New', 'monospace'],
-      },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-        'gradient-shine': 'linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-mid)), hsl(var(--gradient-end)))',
+        sans: ['var(--font-sans)', 'SF Pro Display', 'Helvetica Neue', 'system-ui', 'sans-serif'],
+        heading: ['var(--font-playfair)', 'Newsreader', 'Georgia', 'serif'],
+        mono: ['var(--font-jetbrains-mono)', 'SF Mono', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        'neo': '4px 4px 0px 0px rgba(0,0,0,1)',
-        'neo-lg': '8px 8px 0px 0px rgba(0,0,0,1)',
-        'neo-xl': '12px 12px 0px 0px rgba(0,0,0,1)',
-        /* Deprecated "glow" shadows mapped to neo for compatibility */
-        'glow': '4px 4px 0px 0px rgba(0,0,0,1)',
-        'glow-lg': '8px 8px 0px 0px rgba(0,0,0,1)',
+        soft: 'var(--shadow-soft)',
+        /* Legacy neo/glow names still used in admin — mapped to the soft shadow */
+        'neo': 'var(--shadow-soft)',
+        'neo-lg': 'var(--shadow-soft)',
+        'neo-xl': 'var(--shadow-soft)',
+        'glow': 'var(--shadow-soft)',
+        'glow-lg': 'var(--shadow-soft)',
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -88,10 +90,18 @@ export default {
             height: "0",
           },
         },
+        "fade-up": {
+          from: { opacity: "0", transform: "translateY(12px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-up": "fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both",
+      },
+      transitionTimingFunction: {
+        "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
       },
     },
   },
