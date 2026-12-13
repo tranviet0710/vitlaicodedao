@@ -397,7 +397,7 @@ export function MarkdownEditor({
   return (
     <div className={`space-y-0 ${className || ""}`}>
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-1 rounded-t-md border-2 border-b-0 border-border bg-muted/50 p-2">
+      <div className="flex flex-wrap items-center gap-1 rounded-t-md border border-b-0 border-border bg-muted/50 p-2">
         <Button type="button" variant="ghost" size="sm" className={toolbarButton}
           onClick={() => prefixLine("## ", "Heading")} title="Heading 2">
           <Heading2 className="h-4 w-4" />
@@ -428,12 +428,12 @@ export function MarkdownEditor({
               <Highlighter className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="border-2 border-border">
+          <DropdownMenuContent align="start" className="border border-border">
             <DropdownMenuLabel>Highlight</DropdownMenuLabel>
             <DropdownMenuSeparator />
             {HIGHLIGHTS.map((h) => (
               <DropdownMenuItem key={h.cls} onSelect={() => wrapInSpan(h.cls, "highlighted text")}>
-                <span className="mr-2 inline-block h-4 w-4 border-2 border-border"
+                <span className="mr-2 inline-block h-4 w-4 border border-border"
                   style={{ backgroundColor: h.swatch }} />
                 {h.label}
               </DropdownMenuItem>
@@ -448,12 +448,12 @@ export function MarkdownEditor({
               <Palette className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="border-2 border-border">
+          <DropdownMenuContent align="start" className="border border-border">
             <DropdownMenuLabel>Text colour</DropdownMenuLabel>
             <DropdownMenuSeparator />
             {TEXT_COLORS.map((c) => (
               <DropdownMenuItem key={c.cls} onSelect={() => wrapInSpan(c.cls, "coloured text")}>
-                <span className="mr-2 inline-block h-4 w-4 border-2 border-border"
+                <span className="mr-2 inline-block h-4 w-4 border border-border"
                   style={{ backgroundColor: c.swatch }} />
                 {c.label}
               </DropdownMenuItem>
@@ -468,7 +468,7 @@ export function MarkdownEditor({
               <MessageSquareWarning className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="border-2 border-border">
+          <DropdownMenuContent align="start" className="border border-border">
             <DropdownMenuLabel>Callout box</DropdownMenuLabel>
             <DropdownMenuSeparator />
             {CALLOUTS.map((c) => (
@@ -542,7 +542,7 @@ export function MarkdownEditor({
               </span>
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="border-2 border-border">
+          <DropdownMenuContent align="start" className="border border-border">
             <DropdownMenuLabel>Image layout</DropdownMenuLabel>
             <DropdownMenuSeparator />
             {IMAGE_LAYOUTS.map((l) => (
@@ -602,7 +602,7 @@ export function MarkdownEditor({
       <div
         className={`grid ${
           showPreview ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1"
-        } overflow-hidden rounded-b-md border-2 border-border`}
+        } overflow-hidden rounded-b-md border border-border`}
       >
         <div className="relative">
           <textarea
@@ -622,10 +622,10 @@ export function MarkdownEditor({
           />
 
           {isDragOver && (
-            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center border-2 border-dashed border-primary bg-primary/10">
-              <div className="neo-shadow flex flex-col items-center gap-2 border-2 border-border bg-background px-6 py-4">
+            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center border border-dashed border-primary bg-primary/10">
+              <div className="shadow-soft rounded-md flex flex-col items-center gap-2 border border-border bg-background px-6 py-4">
                 <Upload className="h-8 w-8 text-primary" />
-                <span className="text-sm font-bold text-primary">
+                <span className="text-sm font-medium text-foreground">
                   Drop image to upload
                 </span>
               </div>
@@ -633,7 +633,7 @@ export function MarkdownEditor({
           )}
 
           {isUploading && (
-            <div className="neo-shadow absolute bottom-4 right-4 z-10 flex items-center gap-2 border-2 border-border bg-background px-3 py-2">
+            <div className="shadow-soft rounded-md absolute bottom-4 right-4 z-10 flex items-center gap-2 border border-border bg-background px-3 py-2">
               <Loader2 className="h-4 w-4 animate-spin text-primary" />
               <span className="text-xs font-medium">Uploading image...</span>
             </div>
@@ -650,7 +650,7 @@ export function MarkdownEditor({
         {showPreview && (
           <div className="overflow-auto border-t-2 border-border bg-background lg:border-t-0">
             <div className="sticky top-0 z-10 border-b border-border bg-muted/80 px-4 py-2 backdrop-blur-sm">
-              <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              <span className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 <Eye className="h-3 w-3" />
                 Live preview — matches the published page
               </span>
