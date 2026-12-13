@@ -1,7 +1,12 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ExternalLink, Github, ArrowRight, Layers } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowSquareOut,
+  GithubLogo,
+} from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -153,109 +158,92 @@ export default async function ProjectDetailPage({
       <ReadingProgress />
       <Navigation />
 
-      <main className="container mx-auto px-4 py-28 md:py-32">
-        <div className="mx-auto max-w-6xl">
+      <main className="container mx-auto px-4 pb-24 pt-28 md:pb-32 md:pt-36">
+        <div className="mx-auto max-w-5xl">
           <Link
             href="/#projects"
-            className="neo-shadow mb-8 inline-flex items-center gap-2 border-2 border-border bg-card px-4 py-2 text-sm font-bold text-foreground transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
+            className="mb-10 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft size={14} weight="bold" />
             Back to Case Studies
           </Link>
 
-          {/* Cover and title overlap into one poster block. */}
-          <header className="mb-14">
-            {project.thumbnail && (
-              <div className="neo-shadow border-2 border-border bg-card p-2">
-                <div className="relative aspect-video w-full overflow-hidden border-2 border-border">
-                  <CoverImage
-                    src={project.thumbnail}
-                    alt={project.title}
-                    sizes="(max-width: 1024px) 100vw, 1152px"
-                    priority
-                  />
-                </div>
+          <header className="mb-12 max-w-3xl">
+            <p className="eyebrow mb-5">{project.category}</p>
+            <h1
+              className="text-4xl text-foreground md:text-6xl"
+              style={{ letterSpacing: "-0.04em" }}
+            >
+              {project.title}
+            </h1>
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground md:text-xl">
+              {project.description}
+            </p>
+
+            {hasLinks && (
+              <div className="mt-8 flex flex-wrap gap-3">
+                {project.demo_url && (
+                  <a href={project.demo_url} target="_blank" rel="noopener noreferrer">
+                    <Button>
+                      <ArrowSquareOut weight="bold" />
+                      Live Demo
+                    </Button>
+                  </a>
+                )}
+                {project.github_url && (
+                  <a href={project.github_url} target="_blank" rel="noopener noreferrer">
+                    <Button variant="outline">
+                      <GithubLogo weight="bold" />
+                      Source
+                    </Button>
+                  </a>
+                )}
               </div>
             )}
-
-            <div
-              className={`neo-shadow relative z-10 mx-auto max-w-4xl border-2 border-border bg-card px-6 py-8 text-center md:px-10 md:py-10 ${
-                project.thumbnail ? "-mt-10 md:-mt-16" : ""
-              }`}
-            >
-              <span className="neo-shadow-sm mb-5 inline-block border-2 border-border bg-primary px-4 py-1 font-bold uppercase tracking-wider text-primary-foreground">
-                {project.category}
-              </span>
-              <h1 className="mb-5 font-heading text-3xl font-black uppercase leading-tight text-foreground md:text-5xl">
-                {project.title}
-              </h1>
-              <p className="mx-auto max-w-2xl text-base font-medium leading-relaxed text-muted-foreground md:text-lg">
-                {project.description}
-              </p>
-
-              {hasLinks && (
-                <div className="mt-8 flex flex-wrap justify-center gap-4">
-                  {project.demo_url && (
-                    <a
-                      href={project.demo_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="neo-shadow inline-flex items-center gap-2 border-2 border-border bg-primary px-5 py-3 font-bold uppercase text-primary-foreground transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                      Live Demo
-                    </a>
-                  )}
-                  {project.github_url && (
-                    <a
-                      href={project.github_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="neo-shadow inline-flex items-center gap-2 border-2 border-border bg-card px-5 py-3 font-bold uppercase text-foreground transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
-                    >
-                      <Github className="h-4 w-4" />
-                      Source
-                    </a>
-                  )}
-                </div>
-              )}
-            </div>
           </header>
+
+          {project.thumbnail && (
+            <div className="relative mb-16 aspect-video w-full overflow-hidden rounded-xl border border-border bg-muted">
+              <CoverImage
+                src={project.thumbnail}
+                alt={project.title}
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                priority
+                className="img-muted object-cover"
+              />
+            </div>
+          )}
 
           {/* `minmax(0, 1fr)` keeps wide content (code blocks, tables, pasted
               rules) inside the column instead of stretching the track. */}
-          <div className="mb-20 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <div className="mb-24 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_16rem]">
             <div className="min-w-0">
               {project.content ? (
-                <article className="neo-shadow border-2 border-border bg-card">
-                  <h2 className="flex items-center gap-2 border-b-2 border-border bg-primary px-6 py-4 font-heading text-lg font-black uppercase tracking-wide text-primary-foreground md:text-xl">
-                    <span aria-hidden="true">#</span> Case Study Analysis
+                <article>
+                  <h2 className="eyebrow mb-8 border-b border-border pb-4 font-mono">
+                    Case Study Analysis
                   </h2>
-                  <div className="overflow-x-hidden px-6 py-8 md:px-8">
+                  <div className="overflow-x-hidden">
                     <TableOfContents content={project.content} />
                     <MarkdownContent content={project.content} />
                   </div>
                 </article>
               ) : (
-                <div className="neo-shadow border-2 border-border bg-card p-8 text-muted-foreground">
+                <div className="card-minimal p-8 text-sm text-muted-foreground">
                   The full case study for this project is still being written.
                 </div>
               )}
             </div>
 
-            <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+            <aside className="space-y-10 lg:sticky lg:top-24 lg:self-start">
               {techStack.length > 0 && (
-                <section className="neo-shadow-sm border-2 border-border bg-accent/20 p-6">
-                  <h2 className="mb-4 flex items-center gap-2 border-b-2 border-border pb-2 font-heading text-lg font-black uppercase text-foreground">
-                    <Layers className="h-5 w-5" />
+                <section>
+                  <h2 className="eyebrow mb-4 border-b border-border pb-3 font-mono">
                     Tech Stack
                   </h2>
-                  <ul className="flex flex-wrap gap-2">
+                  <ul className="flex flex-wrap gap-1.5">
                     {techStack.map((tech) => (
-                      <li
-                        key={tech}
-                        className="border-2 border-border bg-card px-3 py-1 font-mono text-sm font-bold text-foreground"
-                      >
+                      <li key={tech} className="tag tag-neutral">
                         {tech}
                       </li>
                     ))}
@@ -264,69 +252,60 @@ export default async function ProjectDetailPage({
               )}
 
               {hasLinks && (
-                <section className="neo-shadow-sm border-2 border-border bg-card p-6">
-                  <h2 className="mb-4 border-b-2 border-border pb-2 font-heading text-lg font-black uppercase text-foreground">
+                <section>
+                  <h2 className="eyebrow mb-4 border-b border-border pb-3 font-mono">
                     Links
                   </h2>
-                  <div className="flex flex-col gap-3">
+                  <ul className="space-y-2 text-sm">
                     {project.demo_url && (
-                      <a
-                        href={project.demo_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="neo-shadow flex items-center justify-center gap-2 border-2 border-border bg-primary px-4 py-3 font-bold uppercase text-primary-foreground transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
-                      >
-                        <ExternalLink className="h-5 w-5" />
-                        View Live Demo
-                      </a>
+                      <li>
+                        <a
+                          href={project.demo_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-foreground"
+                        >
+                          <ArrowSquareOut size={14} weight="bold" />
+                          View Live Demo
+                        </a>
+                      </li>
                     )}
                     {project.github_url && (
-                      <a
-                        href={project.github_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="neo-shadow flex items-center justify-center gap-2 border-2 border-border bg-card px-4 py-3 font-bold uppercase text-foreground transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
-                      >
-                        <Github className="h-5 w-5" />
-                        View Source
-                      </a>
+                      <li>
+                        <a
+                          href={project.github_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-foreground"
+                        >
+                          <GithubLogo size={14} weight="bold" />
+                          View Source
+                        </a>
+                      </li>
                     )}
-                  </div>
+                  </ul>
                 </section>
               )}
             </aside>
           </div>
 
-          {/* CTA Section */}
-          <div className="neo-shadow relative overflow-hidden border-2 border-border bg-primary p-8 text-center text-primary-foreground md:p-12">
-            <div className="relative z-10">
-              <h2 className="mb-6 font-heading text-2xl font-black uppercase md:text-4xl">
+          {/* CTA */}
+          <div className="card-minimal flex flex-col items-start gap-6 bg-muted p-8 md:flex-row md:items-center md:justify-between md:p-12">
+            <div className="max-w-xl">
+              <h2 className="text-3xl text-foreground md:text-4xl">
                 Need a similar solution?
               </h2>
-              <p className="mx-auto mb-8 max-w-2xl text-lg font-medium opacity-90 md:text-xl">
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
                 Let&apos;s discuss how we can engineer a robust architecture for
                 your business needs.
               </p>
-              <a href="/#contact">
-                <Button
-                  size="lg"
-                  className="neo-shadow border-2 border-border bg-card px-8 py-6 text-lg font-black uppercase text-foreground transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none md:text-xl"
-                >
-                  Book a Strategy Call
-                  <ArrowRight className="ml-2 h-6 w-6" />
-                </Button>
-              </a>
             </div>
-
-            {/* Decorative background pattern */}
-            <div
-              className="pointer-events-none absolute inset-0 opacity-10"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle, currentColor 2px, transparent 2.5px)",
-                backgroundSize: "20px 20px",
-              }}
-            />
+            <a href="/#contact" className="shrink-0">
+              <Button size="lg">
+                Book a Strategy Call
+                <ArrowRight weight="bold" />
+              </Button>
+            </a>
           </div>
         </div>
       </main>

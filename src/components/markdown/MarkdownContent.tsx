@@ -73,7 +73,7 @@ function heading(level: 2 | 3 | 4) {
         <a
           href={`#${id}`}
           aria-label="Link to this section"
-          className="ml-3 text-primary opacity-0 transition-opacity group-hover:opacity-100 no-underline"
+          className="ml-3 font-sans text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 no-underline"
         >
           #
         </a>
@@ -160,12 +160,12 @@ const components: Components = {
 
     const raw = toText(children).replace(/\n$/, "");
     return (
-      <div className="group relative my-6">
-        <span className="absolute top-3 left-3 rounded bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-foreground">
+      <div className="not-prose group relative my-6">
+        <span className="absolute top-3 left-4 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
           {match[1]}
         </span>
         <CopyCodeButton code={raw} />
-        <pre className="neo-shadow overflow-x-auto border-2 border-border bg-card p-4 pt-11 text-card-foreground">
+        <pre className="overflow-x-auto rounded-lg border border-border bg-muted p-4 pt-10 font-mono text-[13px] leading-relaxed text-foreground">
           <code className={className} {...props}>
             {children}
           </code>
@@ -193,7 +193,7 @@ const components: Components = {
   },
 
   table: ({ node, ...props }) => (
-    <div className="neo-shadow my-6 overflow-x-auto border-2 border-border">
+    <div className="my-6 overflow-x-auto rounded-lg border border-border">
       <table className="min-w-full bg-card" {...props} />
     </div>
   ),
@@ -210,7 +210,7 @@ const components: Components = {
       const id = (props as Record<string, unknown>)["data-youtube-id"];
       if (!isValidYouTubeId(id)) return null;
       return (
-        <div className="neo-shadow my-8 aspect-video w-full border-2 border-border bg-card">
+        <div className="my-8 aspect-video w-full overflow-hidden rounded-lg border border-border bg-card">
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${id}`}
             title="YouTube video"
@@ -232,20 +232,20 @@ const components: Components = {
 };
 
 const PROSE_CLASSES = `prose prose-lg dark:prose-invert max-w-none break-words
-  prose-headings:text-foreground prose-headings:font-bold prose-headings:font-heading
-  prose-h1:text-3xl prose-h1:md:text-4xl prose-h1:mb-6 prose-h1:mt-10 prose-h1:leading-tight
-  prose-h2:text-2xl prose-h2:md:text-3xl prose-h2:mb-6 prose-h2:mt-12 prose-h2:text-primary prose-h2:border-b-2 prose-h2:border-border prose-h2:pb-3
-  prose-h3:text-xl prose-h3:md:text-2xl prose-h3:mb-5 prose-h3:mt-8
-  prose-p:text-foreground/90 prose-p:leading-relaxed prose-p:mb-6
-  prose-a:text-primary prose-a:font-bold prose-a:underline prose-a:decoration-2 prose-a:underline-offset-4
-  prose-strong:text-foreground prose-strong:font-bold
+  prose-headings:text-foreground prose-headings:font-normal prose-headings:font-heading prose-headings:tracking-tight
+  prose-h1:text-3xl prose-h1:md:text-4xl prose-h1:mb-6 prose-h1:mt-12 prose-h1:leading-tight
+  prose-h2:text-2xl prose-h2:md:text-3xl prose-h2:mb-6 prose-h2:mt-14 prose-h2:leading-tight
+  prose-h3:text-xl prose-h3:md:text-2xl prose-h3:mb-4 prose-h3:mt-10
+  prose-p:text-foreground/90 prose-p:leading-[1.75] prose-p:mb-6
+  prose-a:text-foreground prose-a:font-normal prose-a:underline prose-a:decoration-foreground/25 prose-a:underline-offset-4 hover:prose-a:decoration-foreground
+  prose-strong:text-foreground prose-strong:font-semibold
   prose-ul:list-disc prose-ul:pl-6 prose-ul:my-6
   prose-ol:list-decimal prose-ol:pl-6 prose-ol:my-6
-  prose-li:text-foreground/90 prose-li:my-2
-  prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:bg-accent/20 prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:not-italic prose-blockquote:text-foreground/90
-  prose-code:bg-muted prose-code:text-foreground prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:before:content-none prose-code:after:content-none
+  prose-li:text-foreground/90 prose-li:my-2 prose-li:marker:text-muted-foreground
+  prose-blockquote:border-l-2 prose-blockquote:border-foreground/20 prose-blockquote:py-1 prose-blockquote:pl-6 prose-blockquote:font-heading prose-blockquote:text-xl prose-blockquote:font-normal prose-blockquote:not-italic prose-blockquote:text-foreground
+  prose-code:rounded prose-code:bg-muted prose-code:text-foreground prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:font-normal prose-code:text-[0.875em] prose-code:before:content-none prose-code:after:content-none
   prose-pre:p-0 prose-pre:bg-transparent prose-pre:border-0
-  prose-hr:border-border prose-hr:border-t-2 prose-hr:my-10`;
+  prose-hr:border-border prose-hr:my-12`;
 
 export function MarkdownContent({
   content,

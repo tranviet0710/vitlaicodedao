@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy } from "@phosphor-icons/react";
 
 export function CopyCodeButton({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
@@ -22,12 +22,12 @@ export function CopyCodeButton({ code }: { code: string }) {
       type="button"
       onClick={handleCopy}
       aria-label={copied ? "Copied" : "Copy code"}
-      className="absolute top-3 right-3 flex items-center gap-1.5 border-2 border-border bg-background px-2 py-1 text-xs font-bold opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100"
+      className="absolute top-2 right-2 flex items-center gap-1.5 rounded-md border border-border bg-card px-2 py-1 text-xs text-muted-foreground opacity-0 transition-opacity hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100"
     >
       {copied ? (
-        <Check className="h-3 w-3 text-primary" />
+        <Check size={12} weight="bold" className="text-pastel-green-foreground" />
       ) : (
-        <Copy className="h-3 w-3" />
+        <Copy size={12} weight="bold" />
       )}
       {copied ? "Copied" : "Copy"}
     </button>

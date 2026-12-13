@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Calendar, Clock, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { CoverImage } from "@/components/CoverImage";
 import { JsonLd } from "@/components/JsonLd";
 import Navigation from "@/components/Navigation";
@@ -167,64 +167,63 @@ export default async function BlogDetailPage({
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-background">
       <JsonLd data={articleStructuredData} />
       <JsonLd data={breadcrumbStructuredData} />
       <ReadingProgress />
       <Navigation />
 
-      <main className="container mx-auto px-4 py-28 md:py-32">
-        <div className="mx-auto max-w-4xl">
+      <main className="container mx-auto px-4 pb-24 pt-28 md:pb-32 md:pt-36">
+        <header className="mx-auto max-w-3xl">
           <Link
             href="/blogs"
-            className="neo-shadow mb-8 inline-flex items-center gap-2 border-2 border-border bg-card px-4 py-2 text-sm font-bold transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
+            className="mb-10 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft size={14} weight="bold" />
             Back to Blog
           </Link>
-        </div>
+
+          <p className="mb-5 font-mono text-xs text-muted-foreground">
+            <time dateTime={blog.created_at}>
+              {new Date(blog.created_at).toLocaleDateString("vi-VN", {
+                day: "2-digit",
+                month: "long",
+                year: "numeric",
+              })}
+            </time>
+            <span className="mx-2">·</span>
+            {minutes} phút đọc
+          </p>
+
+          <h1
+            className="text-4xl text-foreground md:text-6xl"
+            style={{ letterSpacing: "-0.04em" }}
+          >
+            {blog.title}
+          </h1>
+
+          {blog.excerpt && (
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground md:text-xl">
+              {blog.excerpt}
+            </p>
+          )}
+        </header>
 
         {blog.cover_image && (
-          <div className="neo-shadow mx-auto mb-10 max-w-4xl border-2 border-border bg-card p-2">
-            <div className="relative aspect-[16/9] w-full overflow-hidden border border-border/50">
+          <div className="mx-auto mt-12 max-w-4xl">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-border bg-muted">
               <CoverImage
                 src={blog.cover_image}
                 alt={blog.title}
                 sizes="(max-width: 896px) 100vw, 896px"
                 priority
+                className="img-muted object-cover"
               />
             </div>
           </div>
         )}
 
-        <article className="mx-auto max-w-4xl">
-          <h1 className="mb-6 font-heading text-4xl font-black text-foreground md:text-5xl">
-            {blog.title}
-          </h1>
-
-          {blog.excerpt && (
-            <p className="mb-8 border-l-4 border-primary pl-4 text-lg text-foreground/70 md:text-xl">
-              {blog.excerpt}
-            </p>
-          )}
-
-          <div className="mb-10 flex flex-wrap items-center gap-6 border-y-2 border-border py-4 text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <Calendar className="h-4 w-4" />
-              <time dateTime={blog.created_at}>
-                {new Date(blog.created_at).toLocaleDateString("vi-VN", {
-                  day: "2-digit",
-                  month: "long",
-                  year: "numeric",
-                })}
-              </time>
-            </div>
-            <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4" />
-              <span>{minutes} phút đọc</span>
-            </div>
-          </div>
-
+        <article className="mx-auto mt-12 max-w-3xl border-t border-border pt-12">
           <TableOfContents content={blog.content} />
 
           <MarkdownContent content={blog.content} />
